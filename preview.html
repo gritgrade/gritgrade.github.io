@@ -76,6 +76,7 @@ h2{font-size:18px;margin:0 auto 0 0}
 .price2 small{font-weight:500}
 .condition{font-size:12px;color:#f3d8a7;margin:6px 0}
 .fineprint{font-size:11px;color:var(--muted);line-height:normal;margin:8px 0 10px}
+.infoBtn{background:none;border:1px solid var(--line);border-radius:7px;color:var(--gold);font-size:12px;padding:7px 12px;min-height:38px;cursor:pointer;margin:2px 0 4px}
 .offer{border:1px dashed #9c8150;border-radius:7px;margin:6px 0;padding:8px;color:var(--gold);font-size:12px}
 .offer button{min-height:42px;display:block;max-width:100%;font-size:13px;text-decoration:underline}
 .offer a{display:block}
@@ -252,7 +253,8 @@ function render(){
    const img=new Image(48,48);img.loading='lazy';img.decoding='async';img.alt=r.name;
    img.onerror=()=>photo.replaceChildren(el('span','',cat));photo.append(img);img.src=r.img;
    const price=el('div','price2','$'+amount.toFixed(2));price.append(el('small','',' '+r.unit),el('br',''),el('small','',label));
-   const why=el('p','fineprint',r.why);
+   const why=el('p','fineprint',r.why);why.style.display='none';
+   const infoBtn=el('button','infoBtn','Why this one');infoBtn.type='button';infoBtn.onclick=()=>{const open=why.style.display!=='none';why.style.display=open?'none':'';infoBtn.textContent=open?'Why this one':'Hide'};
    row.append(el('div','tier',r.tier),el('h3','name',r.name),price);
    const condition=q?q.condition:r.deal;
    if(condition)row.append(el('div','condition',condition));
@@ -282,7 +284,7 @@ function render(){
     row.appendChild(info);
    }
    if(buys[r.id]?.n)row.append(el('small','',buys[r.id].n+' purchases'));
-   row.append(why,buy);tile.append(photo,row);host.append(tile);
+   row.append(infoBtn,why,buy);tile.append(photo,row);host.append(tile);
  });
 }
 byId('menu').onclick=()=>{const m=byId('more');m.hidden=!m.hidden;byId('menu').setAttribute('aria-expanded',String(!m.hidden))};
