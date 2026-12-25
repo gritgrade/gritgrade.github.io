@@ -158,6 +158,12 @@ function orderCost(q){
    below). Raw item links are members-only (welcome email / member
    book). Join buttons open the list step first, with a "Skip, just
    join" door straight to membership checkout.
+   MEMBER UNLOCK (Dec 25, 2026): a member who opens the site through
+   their unlock link (/?member=<token>, sent in the welcome email)
+   gets a ggMember flag on that device; from then on Buy goes
+   straight to the item checkout and the join pitch is hidden. The
+   flag is a convenience only - the real membership record is the
+   Stripe payment plus the member book.
    ===================================================================== */
 window.PAYMENT_LINKS={
  membershipStandard:'https://buy.stripe.com/aFaaEW0M72Wu2wf9yu7N601', /* Join GRITGRADE - $50/year */
@@ -295,6 +301,38 @@ window.ITEM_SIZES={
  'gauntlet:hf39664':['L','XL'],
  'gauntlet:tillman750':['L','XL']
 };
+/* Member unlock (Dec 25, 2026): opening the site with
+   ?member=<token> sets a ggMember flag in localStorage on this
+   device, then the token is stripped from the address bar. In
+   member state, Buy buttons go straight to the item's Stripe
+   checkout (same tab) and the join pitch in the Membership section
+   is replaced with a quiet member note. The token/flag is a
+   convenience, NOT a security boundary - the real membership
+   record is the Stripe payment plus the member book. */
+(function(){
+ var GG_MEMBER_TOKEN='7469538726b91ebd379e2a1c';
+ try{
+  var q=new URLSearchParams(window.location.search);
+  if(q.get('member')===GG_MEMBER_TOKEN){
+   try{localStorage.setItem('ggMember','1');}catch(e){}
+   q.delete('member');
+   var qs=q.toString();
+   history.replaceState(null,'',window.location.pathname+(qs?'?'+qs:'')+window.location.hash);
+  }
+ }catch(e){}
+ window.ggIsMember=function(){try{return localStorage.getItem('ggMember')==='1';}catch(e){return false;}};
+ if(window.ggIsMember()){
+  var sec=document.querySelector('section.membership');
+  if(sec){
+   Array.prototype.slice.call(sec.children).forEach(function(k){k.style.display='none';});
+   var note=document.createElement('p');
+   note.id='ggMemberNote';
+   note.style.cssText='color:var(--muted);font-size:13px;margin:0';
+   note.textContent='Member \u2014 you\u2019re all set. Buy buttons on the board go straight to checkout.';
+   sec.appendChild(note);
+  }
+ }
+})();
 /* Join flow + member gate (Dec 24, 2026):
    - Tapping a Join button opens the list step first (the
      #joinListStep panel in the Membership section): "What are you
@@ -462,6 +500,7 @@ function render(){
    buyNow.onclick=()=>{
      const link=((window.PAYMENT_LINKS||{}).items||{})[r.id];
      const size=sizeSel?sizeSel.value:'';
+     if(link&&/^https:\/\//.test(link)&&window.ggIsMember&&window.ggIsMember()){window.location.href=link;return;}
      if(link&&/^https:\/\//.test(link)&&window.ggJoinGate){window.ggJoinGate(r.name+' ('+r.tier+') \u2014 $'+amount.toFixed(2)+' '+r.unit+(size?' \u2014 Size: '+size:''));}
      else if(window.ggRequest){window.ggRequest(r.name+' ('+r.tier+') \u2014 $'+amount.toFixed(2)+' '+r.unit+(size?' \u2014 Size: '+size:''));}
    };
