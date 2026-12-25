@@ -390,7 +390,7 @@ function render(){
  document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)));
  visible.forEach(({cat,r,i})=>{
    const q=r.quote,cost=orderCost(q),amount=cost?Math.round(cost.perUnit)/100:r.price;
-   const label=cost?(cost.estimated?'Estimated':'Checked'):'Not checked yet';
+   const label=cost?(cost.estimated?'Estimate — confirming final cost':'Full price — checked'):'Not priced yet — in the research queue';
    const tile=el('article','row'),photo=el('div','photo'),row=el('div','body'),buy=el('button','buy','Request this item');buy.type='button';buy.onclick=()=>{if(window.ggRequest)window.ggRequest(r.name+' ('+r.tier+') — $'+amount.toFixed(2)+' '+r.unit)};
 
    const buyNow=el('button','buyNow','Buy \u2014 $'+amount.toFixed(2));buyNow.type='button';buy.classList.add('reqBtn');
