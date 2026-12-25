@@ -389,7 +389,6 @@ function render(){
  document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)));
  visible.forEach(({cat,r,i})=>{
    const q=r.quote,cost=orderCost(q),amount=cost?Math.round(cost.perUnit)/100:r.price;
-   const label=cost?(cost.estimated?'Estimate — confirming final cost':'Full price — checked'):'Not priced yet — in the research queue';
    const tile=el('article','row'),photo=el('div','photo'),row=el('div','body'),buy=el('button','buy','Request this item');buy.type='button';buy.onclick=()=>{if(window.ggRequest)window.ggRequest(r.name+' ('+r.tier+') — $'+amount.toFixed(2)+' '+r.unit)};
 
    const buyNow=el('button','buyNow','Buy \u2014 $'+amount.toFixed(2));buyNow.type='button';buy.classList.add('reqBtn');
@@ -404,7 +403,7 @@ function render(){
    };
    const img=new Image(48,48);img.loading='lazy';img.decoding='async';img.alt=r.name;
    img.onerror=()=>photo.replaceChildren(el('span','',cat));photo.append(img);img.src=r.img;
-   const price=el('div','price2','$'+amount.toFixed(2));price.append(el('small','',' '+r.unit),el('br',''),el('small','',label));
+   const price=el('div','price2','$'+amount.toFixed(2));price.append(el('small','',' '+r.unit));
    const why=el('p','fineprint',r.why);why.style.display='none';
    const infoBtn=el('button','infoBtn','Why this one');infoBtn.type='button';infoBtn.onclick=()=>{const open=why.style.display!=='none';why.style.display=open?'none':'';infoBtn.textContent=open?'Why this one':'Hide'};
    row.append(el('div','tier',r.tier),el('h3','name',r.name),price);
