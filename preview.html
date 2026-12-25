@@ -115,7 +115,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0}
 <p>Submit your products and what you pay for them now, and see how much you're saving a year with GRITGRADE — the math runs on your own numbers, not ours.</p>
 <p>We also provide a report so you're able to see the true value — your list, priced out both ways, yours to keep.</p>
 <p>Everything on GRITGRADE is always updating — if today the price was this and tomorrow it's slightly different, it's because we're constantly updating.</p>
-<p style="margin:14px 0 4px"><a id="joinSendList" class="joinBtn" href="#">Send my list</a><a id="joinSkip" class="joinBtn joinAlt" href="#">Skip, just join</a></p>
+<p style="margin:14px 0 4px"><a id="joinSendList" class="joinBtn" href="#">Send my list</a><a id="joinSkip" class="joinBtn joinAlt" href="https://buy.stripe.com/aFaaEW0M72Wu2wf9yu7N601">Skip, just join</a></p>
 <p style="color:var(--muted);font-size:12px;margin:4px 0 0">"Send my list" takes you to the list form — email it in and we price it against the board. "Skip, just join" goes straight to payment, and your member buy links come with your membership.</p>
 </div>   <p><strong>We make money only from the membership fee. Never from what you buy.</strong></p>   <p>If GRITGRADE doesn’t save you at least your fee in your first year, your second year is free.</p>   <h3>How it works</h3>   <ol>     <li>Send your list.</li>     <li>Get back the recommended buy, with the total landed cost and why it won.</li>     <li>GRITGRADE places the order in your name, shipped to your shop. No markup on the products — the $50 is the whole fee.</li>   </ol>   <p>Requests are private. Your list goes nowhere else.</p>   <p><strong>No more hunting for pricing. Always paying for the value.</strong></p>   <p>To join, or to send a list: email <a href="mailto:gritgrade.co@gmail.com">gritgrade.co@gmail.com</a></p> </section> <footer>GRITGRADE · Michigan<br>Confirm the final price with the seller before ordering.</footer></div>
 <script id="order-cost">
@@ -320,12 +320,12 @@ window.ITEM_SIZES={
  window.ggJoinGate=function(itemLabel){showGate(itemLabel||'');};
  function wireJoin(id,key){
   var b=document.getElementById(id);if(!b)return;
-  b.addEventListener('click',function(e){e.preventDefault();tier=key;showGate('');});
+  b.addEventListener('click',function(e){e.preventDefault();tier=key;var sk=document.getElementById('joinSkip');if(sk&&window.PAYMENT_LINKS[key]){sk.setAttribute('href',window.PAYMENT_LINKS[key]);}showGate('');});
  }
  wireJoin('joinStandard','membershipStandard');
  wireJoin('joinFounding','membershipFounding');
  var skip=document.getElementById('joinSkip');
- if(skip){skip.addEventListener('click',function(e){e.preventDefault();var url=window.PAYMENT_LINKS[tier];if(url&&/^https:\/\//.test(url)){window.open(url,'_blank','noopener');}});}
+ if(skip){skip.addEventListener('click',function(e){e.preventDefault();var url=window.PAYMENT_LINKS[tier];if(url&&/^https:\/\//.test(url)){window.location.href=url;}});}
  var send=document.getElementById('joinSendList');
  if(send){send.addEventListener('click',function(e){e.preventDefault();var o=document.getElementById('order');if(o){o.scrollIntoView({behavior:'smooth'});}});}
 })();
