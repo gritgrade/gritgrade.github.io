@@ -110,10 +110,11 @@ button:active,a:active,summary:active{transform:scale(.96);filter:brightness(1.1
 #cartPanel{background:linear-gradient(180deg,#212429,#1d2023);box-shadow:-18px 0 44px rgba(0,0,0,.5)}
 #cartOrderPanel{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 20px -10px rgba(0,0,0,.5)}
 .offer{box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-/* Breathing room */
-#buckets{gap:14px}
-@media(min-width:650px){#buckets{gap:18px}}
-.body{padding:clamp(12px,2vw,16px)}
+/* Density (was "breathing room" in Rev 2; tightened in REVISION 7 —
+   see the Rev 7 block at the end of this style sheet) */
+#buckets{gap:9px}
+@media(min-width:650px){#buckets{gap:12px}}
+.body{padding:clamp(9px,1.6vw,13px)}
 /* Touchable products: the photo bench gets a soft, realistic contact
    shadow under the product; pressing the card lifts the product a touch
    toward you while its shadow softens and spreads, then it settles. */
@@ -183,6 +184,56 @@ body.gg-season-xmas .btnLights{display:flex}
 .gg-flash{position:fixed;border-radius:50%;pointer-events:none;z-index:89;background:radial-gradient(circle,rgba(255,240,200,.95),rgba(255,180,60,.35) 55%,transparent 70%);animation:ggFlash .22s ease-out forwards}
 @keyframes ggFlash{from{opacity:.85;transform:scale(.35)}to{opacity:0;transform:scale(1.25)}}
 @media (prefers-reduced-motion: reduce){.photo img,.photo::after{transition:none}.row:active .photo img{transform:none}.row:active .photo::after{transform:translateX(-50%);opacity:1;filter:blur(3px)}}
+/* ===== REVISION 7 (Dec 26, Caleb): condense / tighten pass =====
+   Caleb's words: "Everything needs to be more condensed — big enough
+   for people to read easy, but small enough that things come together.
+   Tighter columns." Density only, no redesign: whitespace, gaps,
+   column breakpoints, and photo height come in; TYPE SIZES DO NOT
+   MOVE (names stay clamp(14px,2vw,16px), the steel-tag price stays
+   17px, inputs stay 16px) and button touch heights stay ~40px+.
+   Grid: 2 cols on phones as before, but 3 cols now start at 560px
+   (was 650px), 4 at 920px (unchanged), 5 at 1024px (new); gaps
+   14px→9px phone, 18px→12px above 650px. Photo bench gets shorter
+   (aspect 1.22→1.38) so tiles stack tighter without shrinking the
+   product image itself (still 88%×86% contained). */
+@media(min-width:560px){#buckets{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1024px){#buckets{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:350px){#buckets{gap:7px}}
+/* Page frame + header block: same elements, less air around them.
+   The gold Flatbed button keeps its Rev 5 size/treatment exactly. */
+.wrap{padding-bottom:24px}
+nav{padding:5px 0}
+#more{padding:7px 0 10px}
+summary{padding:6px 0}
+header{gap:10px;margin:11px 0}
+.logo-wrap{width:52px}
+header p{margin:3px 0 0}
+.bar{gap:8px;margin:11px 0 2px}
+.fine{margin:0 0 9px}
+footer{margin-top:18px;padding:12px 0}
+/* Search row: same 16px input text, slimmer padding */
+input{padding:10px 12px}
+form button,.fields button{padding:10px 14px}
+/* Chips: a touch slimmer, same 12.5px text */
+#chipBar{gap:6px;padding:6px 2px}
+.chip{padding:6px 11px}
+/* Bucket headers sit closer to the tiles above them */
+.bucketHead{margin-top:14px;scroll-margin-top:52px}
+.rackLabel{padding:5px 11px}
+.bead{margin-top:6px}
+/* Cards: shorter bench, tighter insides — words untouched */
+.photo{aspect-ratio:1.38}
+.name{margin:4px 0 6px}
+.condition{margin:4px 0}
+.fineprint{margin:6px 0 8px;padding:9px 10px}
+.offer{margin:5px 0;padding:7px}
+.infoBtn{margin:1px 0 3px}
+.buy{padding:10px 5px}
+.buyNow{padding:10px 5px}
+.buy.reqBtn{margin-top:5px}
+.addCart{padding:10px 5px;margin-top:5px}
+.sizeSel{margin-top:6px;padding:9px}
+.tierPick{gap:7px;margin:8px 0 3px}
 </style></head>
 <body><div class="wrap">
 <nav aria-label="Shop categories">
