@@ -242,28 +242,58 @@ form button,.fields button{padding:10px 14px}
    the page wrap: negative side margins cancel the wrap's padding and
    matching side padding restores the content line, over the chip
    bar's old near-solid ground so nothing shows through. Once stuck
-   (.gg-stuck, toggled by the theme script's scroll listener) it slims
-   to one row: the tagline tucks away (max-height/opacity), the emblem
-   shrinks 52px -> 40px, padding tightens, and a bottom border + soft
-   shadow switch on. Stuck height is 6 + 40 + 6 + 1 = ~53px, so bucket
-   sections and the catalog carry scroll-margin-top:60px and the
-   scroll-spy line (rootMargin -60px in the theme script) clears it.
+   (.gg-stuck, toggled by the theme script) it slims to one row: the
+   tagline tucks away, padding tightens, and a bottom border + soft
+   shadow switch on. (Rev 8's original stuck mechanics — offsetTop
+   toggle, transitioned resize, emblem shrink, ~53px stuck height,
+   60px scroll-margins — were replaced wholesale by Revision 9
+   below; see its paragraph for the current design and numbers.)
    The chip bar is NOT sticky anymore \u2014 only the header pins; chips
    and search scroll away. Search slims ~23% (row ~43px -> ~33px) from
    padding alone; the input text stays 16px (no phone auto-zoom,
    placeholder fully legible). The size select leaves the white slab
    behind: a dark steel field with a clear border that matches the
    card, so it reads as its own deliberate control between the photo
-   bench and the buttons \u2014 options and behavior untouched. */
-header{position:sticky;top:0;z-index:50;margin:0 calc(-1*clamp(10px,3vw,28px));padding:11px clamp(10px,3vw,28px);background:rgba(16,18,20,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:padding .18s ease}
-header p{max-height:44px;overflow:hidden;transition:max-height .18s ease,opacity .15s ease,margin-top .18s ease}
-.logo-wrap{transition:width .18s ease}
-header.gg-stuck{padding-top:6px;padding-bottom:6px;border-bottom-color:var(--line);box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
-header.gg-stuck .logo-wrap{width:40px}
-header.gg-stuck p{max-height:0;opacity:0;margin-top:0}
-@media (prefers-reduced-motion: reduce){header,header p,.logo-wrap{transition:none}}
-.bucketHead{scroll-margin-top:60px}
-#catalog{scroll-margin-top:60px}
+   bench and the buttons \u2014 options and behavior untouched.
+   REVISION 9 (same day) — the dancing letters fix. Caleb, walking
+   Rev 8 on his phone: "The GRITGRADE letters are dancing." Root
+   cause, two parts, both in the Rev 8 header: (1) the .gg-stuck
+   toggle read the header's OWN offsetTop while the class itself
+   changed the header's height — a sticky element's geometry is
+   entangled with its stuck state, so the header resizing fed back
+   into the very measurement that toggled it, and phone scroll
+   anchoring (which shifts scrollY by the header's height change,
+   ~36px here) kept dragging the value back across the threshold;
+   (2) every stuck change was a CSS-transitioned LAYOUT property —
+   padding .18s, tagline max-height .18s, emblem width 52->40px
+   .18s — so each toggle slid the wordmark diagonally for ~180ms
+   (the emblem shrink alone moves it 12px sideways), and repeated
+   toggles while scrolling read as dancing. The fix: the toggle now
+   watches a zero-height sentinel (#hdrSentinel) placed immediately
+   before the header — its position depends only on the nav above
+   it, never on the header — with real hysteresis (stick at the
+   viewport top, unstick only 48px back into view, a dead band
+   wider than the header's whole height change, so anchoring and
+   jitter can never cross it). And the stuck change is now instant
+   and wordmark-neutral: NO transitions on the header or its
+   contents, the emblem stays 52px in both states, header
+   padding-top stays 11px in both states, and the title column is
+   top-anchored when stuck (align-self:flex-start) so the tagline
+   tuck (display:none) and the padding-bottom slimming (11px ->
+   6px) happen entirely BELOW the wordmark. Every input to the
+   wordmark's position and size — emblem width, header gap,
+   padding-top/left, h1 size — is identical stuck and unstuck, so
+   the letters cannot move. Stuck height is now 11 + 52 + 6 + 1 =
+   ~70px (emblem no longer shrinks), so the scroll-margins went
+   60px -> 78px and the scroll-spy rootMargin top follows in the
+   theme script. */
+header{position:sticky;top:0;z-index:50;margin:0 calc(-1*clamp(10px,3vw,28px));padding:11px clamp(10px,3vw,28px);background:rgba(16,18,20,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent}
+#hdrSentinel{height:0}
+header.gg-stuck{padding-bottom:6px;border-bottom-color:var(--line);box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+header.gg-stuck>div:not(.logo-wrap){align-self:flex-start}
+header.gg-stuck p{display:none}
+.bucketHead{scroll-margin-top:78px}
+#catalog{scroll-margin-top:78px}
 form[role="search"] input{padding:5px 12px}
 form[role="search"] button{padding:5px 14px}
 .sizeSel{background:linear-gradient(180deg,#2e3238,#23262b);color:#f2eee1;border:1px solid #4b5058;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 3px rgba(0,0,0,.3);font-weight:700}
@@ -285,6 +315,7 @@ form[role="search"] button{padding:5px 14px}
   <div class="queued" id="reqMsg"></div>
   
 </div></details></div>
+<div id="hdrSentinel" aria-hidden="true"></div>
 <header><div class="logo-wrap"><img src="gritgrade-android.png" alt="" width="59" height="59"></div><div><h1>GRIT<span>GRADE</span></h1><p>Big shops have suppliers. Small shops have GRITGRADE.</p></div><button id="cartBtn" type="button"><span class="rigName rigNameHead">Flatbed</span><span class="btnRig"><svg class="truckMark" width="27" height="15" viewBox="0 0 36 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 9.5 H21.5 V12 H1.5 Z"/><path d="M20.6 9.5 V6.6 H18.2"/><path d="M22 12 V4.5 H28.4 L31.8 8.8 H34.5 V12 H22 Z"/><path d="M24.3 8.8 V6.4 H27.5 L29.7 8.8"/><circle cx="9" cy="15.2" r="2.7"/><circle cx="9" cy="15.2" r="1"/><circle cx="28.5" cy="15.2" r="2.7"/><circle cx="28.5" cy="15.2" r="1"/><g class="orn orn-lights"><path d="M2 8.1 Q6 8.9 10 8.1 Q14 8.9 18 8.1 Q19.8 8.5 21.2 8.2" fill="none" stroke="rgba(255,255,255,.30)" stroke-width=".35"/><circle cx="3.5" cy="8.5" r="1.25" fill="#ffd98a" fill-opacity=".22" stroke="none"/><circle cx="3.5" cy="8.5" r=".6" fill="#ffd98a" stroke="none"/><circle cx="6.2" cy="8.78" r="1.25" fill="#ff9d6b" fill-opacity=".22" stroke="none"/><circle cx="6.2" cy="8.78" r=".6" fill="#ff9d6b" stroke="none"/><circle cx="9" cy="8.5" r="1.25" fill="#fff3d6" fill-opacity=".22" stroke="none"/><circle cx="9" cy="8.5" r=".6" fill="#fff3d6" stroke="none"/><circle cx="11.8" cy="8.78" r="1.25" fill="#ffd98a" fill-opacity=".22" stroke="none"/><circle cx="11.8" cy="8.78" r=".6" fill="#ffd98a" stroke="none"/><circle cx="14.6" cy="8.5" r="1.25" fill="#ff9d6b" fill-opacity=".22" stroke="none"/><circle cx="14.6" cy="8.5" r=".6" fill="#ff9d6b" stroke="none"/><circle cx="17.4" cy="8.72" r="1.25" fill="#fff3d6" fill-opacity=".22" stroke="none"/><circle cx="17.4" cy="8.72" r=".6" fill="#fff3d6" stroke="none"/><circle cx="19.9" cy="8.45" r="1.25" fill="#ffd98a" fill-opacity=".22" stroke="none"/><circle cx="19.9" cy="8.45" r=".6" fill="#ffd98a" stroke="none"/></g><g class="orn orn-flag"><path d="M20.6 6.6 V1.4" fill="none" stroke="currentColor" stroke-width=".7"/><rect x="20.6" y="1.4" width="5" height="2.6" fill="#b04a4a" stroke="none"/><rect x="20.6" y="1.77" width="5" height=".37" fill="#e9e5da" stroke="none"/><rect x="20.6" y="2.51" width="5" height=".37" fill="#e9e5da" stroke="none"/><rect x="20.6" y="3.26" width="5" height=".37" fill="#e9e5da" stroke="none"/><rect x="20.6" y="1.4" width="2.2" height="1.45" fill="#3c4a6b" stroke="none"/></g><g class="orn orn-pumpkin"><ellipse cx="8" cy="8.15" rx="2.4" ry="1.4" fill="#c4742a" stroke="none"/><path d="M6.8 6.95 Q6.2 8.15 6.8 9.35 M9.2 6.95 Q9.8 8.15 9.2 9.35" fill="none" stroke="rgba(0,0,0,.22)" stroke-width=".4"/><path d="M8 6.85 Q8.2 6.1 9.1 5.95" fill="none" stroke="#5f7038" stroke-width=".6"/></g><g class="orn orn-glint"><path d="M20.6 1.5 L21.35 3.35 L20.6 5.2 L19.85 3.35 Z" fill="#e8c96a" stroke="none"/><circle cx="17.6" cy="2.2" r=".5" fill="#e8c96a" fill-opacity=".7" stroke="none"/></g></svg><span id="cartCount">0</span></span><span class="btnLights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button></header>
 <div id="chipBar" hidden></div>
 <main id="catalog">
@@ -794,17 +825,32 @@ render();
  if((sMo===11&&sDay>=27)||(sMo===0&&sDay<=2))season='newyear';
  if(sMo===11&&sDay<=26)season='xmas';
  if(season)document.body.classList.add('gg-season-'+season);
- /* --- sticky header (REVISION 8): GRITGRADE stays pinned ---
-    The header is position:sticky (CSS in the REVISION 8 style block);
-    this listener toggles .gg-stuck once the header reaches the top of
-    the screen, and the CSS slims it to one row (tagline tucks away,
-    emblem shrinks). The toggle compares scrollY with the header's own
-    in-flow offsetTop, which does not move when the class toggles, so
-    there is no flicker at the boundary. rAF-throttled, passive. */
- var hdr=document.querySelector('header');
- if(hdr){
-  var hdrTick=false;
-  var syncHdr=function(){hdrTick=false;hdr.classList.toggle('gg-stuck',window.scrollY>=hdr.offsetTop);};
+ /* --- sticky header (REVISION 8; toggle rebuilt REVISION 9) ---
+    The header is position:sticky (CSS in the REVISION 8/9 style
+    block); .gg-stuck slims it to one row. Rev 8 toggled the class
+    off the header's own offsetTop and CSS-transitioned the resize —
+    the header's height change fed back into the toggle measurement
+    (scroll anchoring shifts scrollY by roughly that same height
+    change) and the animated emblem shrink / tagline collapse slid
+    the GRITGRADE wordmark on every toggle: the letters danced.
+    Rev 9: a zero-height sentinel (#hdrSentinel) sits immediately
+    before the header. Its position depends only on the nav above
+    it — never on the header — so the header resizing cannot
+    retrigger its own state. Stick when the sentinel reaches the
+    viewport top; unstick only once it is 48px back into view. The
+    48px dead band is wider than the header's whole height change
+    (~36px max), so scroll-anchoring compensation and scroll
+    jitter can never cross it: at most one state change per genuine
+    direction crossing. The CSS side applies the stuck change
+    instantly, with no layout transitions, and the wordmark's
+    geometry inputs are identical in both states (see the style
+    block). rAF-throttled, passive. */
+ var hdr=document.querySelector('header'),hdrSent=document.getElementById('hdrSentinel');
+ if(hdr&&hdrSent){
+  var hdrTick=false,hdrStuck=false;
+  var syncHdr=function(){hdrTick=false;var t=hdrSent.getBoundingClientRect().top;
+   if(!hdrStuck&&t<=0){hdrStuck=true;hdr.classList.add('gg-stuck');}
+   else if(hdrStuck&&t>48){hdrStuck=false;hdr.classList.remove('gg-stuck');}};
   window.addEventListener('scroll',function(){if(!hdrTick){hdrTick=true;requestAnimationFrame(syncHdr);}},{passive:true});
   syncHdr();
  }
@@ -830,7 +876,7 @@ render();
   if(!cats.length){chipBar.hidden=true;return;}
   chipBar.hidden=false;
   if('IntersectionObserver' in window){
-   io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setActive(en.target.dataset.cat);});},{rootMargin:'-60px 0px -62% 0px',threshold:0});
+   io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setActive(en.target.dataset.cat);});},{rootMargin:'-78px 0px -62% 0px',threshold:0});
   }
   Array.prototype.forEach.call(heads,function(h){
    var b=document.createElement('button');
