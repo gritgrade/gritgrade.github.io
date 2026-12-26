@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="gritgrade-192.png" type="image/svg+xml">
+<meta name="application-name" content="GRITGRADE">
+<meta name="apple-mobile-web-app-title" content="GRITGRADE">
+<link rel="icon" type="image/png" sizes="192x192" href="gritgrade-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="gritgrade-512.png">
+<link rel="apple-touch-icon" href="gritgrade-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14161a">
+<title>GRITGRADE — Shop Research</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#efc674;--muted:#bcc0c4;--line:#37393c}
+body{margin:0;background:#111315;color:#faf5e9;font:14px/1.45 system-ui,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:0 clamp(10px,3vw,28px) 34px}
+button,input,a,summary{font:inherit;cursor:pointer;color:inherit}
+button,input{border:0;background:none}
+button{padding:0;font-weight:700}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:2px}
+nav{display:flex;align-items:center;gap:2px 15px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--line)}
+nav button{min-height:39px;font-size:13px}
+nav [aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+#menu{display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:.06em;margin-right:auto}
+#menu i{width:17px;height:2px;background:currentColor;box-shadow:0 5px,0 -5px}
+#coupons{border:1px dashed var(--gold);border-radius:7px;padding:0 13px;color:var(--gold)}
+#coupons[aria-pressed=true]{background:var(--gold);color:#181818}
+.links{width:100%;display:flex;gap:0 12px;justify-content:space-between;flex-wrap:wrap}
+#more{padding:9px 0 14px;border-bottom:1px solid var(--line)}
+#more button{padding:10px 13px 10px 0;color:var(--gold)}
+summary{color:var(--gold);padding:8px 0;font-weight:600}
+header{display:flex;align-items:center;gap:13px;margin:17px 0}
+.logo-wrap{position:relative;width:59px;flex:none}
+.logo-wrap img{width:100%;height:auto;display:block;border-radius:50%}
+@media (prefers-reduced-motion:no-preference){
+    .logo-wrap::after{
+      content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+      background:conic-gradient(transparent 0deg,#f0cc88 3deg,transparent 6deg);
+      mask:radial-gradient(closest-side,transparent calc(100% - 1px),black 100%);
+      opacity:0;animation:rim-light 2.8s ease-in-out .25s both;
+    }
+  }
+  @keyframes rim-light{
+    0%{opacity:0;transform:rotate(-54deg)}
+    35%,65%{opacity:.48}
+    100%{opacity:0;transform:rotate(48deg)}
+  }
+h1{margin:0;font:1000 clamp(26px,7.9vw,38px)/1 system-ui;letter-spacing:-.045em}
+h1 span{color:var(--gold)}
+header p{font-size:12px;color:var(--muted);margin:4px 0 0}
+form,.fields{display:flex;gap:6px}
+.fields{flex-wrap:wrap}
+input{border-radius:8px;min-width:0;flex:1;background:#faf7f0;color:#222;padding:12px;font-size:16px;cursor:text}
+.fields input{flex-basis:200px}
+form button,.fields button,.buy{background:var(--gold);border-radius:8px;color:#1c1913;font-weight:800;padding:12px 16px}
+.bar{display:flex;align-items:center;margin:18px 0 4px;gap:10px}
+h2{font-size:18px;margin:0 auto 0 0}
+#matches,.fine,footer,.price2 small,.offer a{color:var(--muted);font-size:12px}
+.fine{margin:0 0 14px}
+#buckets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:650px){#buckets{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:920px){#buckets{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:350px){.links{gap:0 6px}.links button{font-size:12px}#buckets{gap:8px}}
+.row{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1d2023;display:flex;flex-direction:column;overflow-wrap:anywhere;min-width:0}
+.photo{display:grid;place-items:center;background:white;position:relative;aspect-ratio:1.22;width:100%;flex:none;overflow:hidden}
+.photo img{position:absolute;width:88%;height:86%;object-fit:contain}
+.photo span{color:#565656;padding:12px;text-align:center}
+.body{display:flex;flex-direction:column;flex:1;padding:clamp(10px,2vw,15px)}
+.tier{color:var(--gold);font-size:10px;letter-spacing:.065em;text-transform:uppercase;font-weight:800}
+.name{font-weight:700;font-size:clamp(14px,2vw,16px);line-height:1.28;margin:5px 0 8px}
+.price2{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.price2 small{font-weight:500}
+.condition{font-size:12px;color:#f3d8a7;margin:6px 0}
+.fineprint{font-size:11px;color:var(--muted);line-height:normal;margin:8px 0 10px}
+.infoBtn{background:none;border:1px solid var(--line);border-radius:7px;color:var(--gold);font-size:12px;padding:7px 12px;min-height:38px;cursor:pointer;margin:2px 0 4px}
+.offer{border:1px dashed #9c8150;border-radius:7px;margin:6px 0;padding:8px;color:var(--gold);font-size:12px}
+.offer button{min-height:42px;display:block;max-width:100%;font-size:13px;text-decoration:underline}
+.offer a{display:block}
+.buy{display:block;text-align:center;text-decoration:none;margin-top:auto;padding:11px 5px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0}
+[hidden]{display:none!important}
+</style><style>button.buy{border:0;cursor:pointer;font:inherit}#order label{font-size:13px;color:var(--muted)}#order input,#order textarea{margin-top:4px}.buyNow{display:block;width:100%;text-align:center;background:var(--gold);border:0;border-radius:8px;color:#1c1913;font-weight:800;padding:11px 5px;margin-top:auto;cursor:pointer;font:inherit}.buy.reqBtn{background:none;border:1px solid var(--line);color:var(--gold);margin-top:6px}.sizeSel{display:block;width:100%;margin-top:8px;border-radius:8px;background:#faf7f0;color:#222;padding:10px;font-size:15px;border:0;cursor:pointer}.joinBtn{display:inline-block;background:var(--gold);color:#1c1913;font-weight:800;border-radius:8px;padding:12px 18px;text-decoration:none;margin:0 8px 8px 0}.joinBtn.joinAlt{background:none;border:1px solid var(--gold);color:var(--gold)}.tierPick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.tierOpt{flex:1 1 200px;text-align:left;background:none;border:1px solid var(--line);color:inherit;border-radius:8px;padding:10px 12px;cursor:pointer;font:inherit}.tierOpt strong{display:block;color:var(--gold);font-size:16px}.tierOpt span{font-size:12px;color:var(--muted)}.tierOpt.sel{border:2px solid var(--gold);background:rgba(212,175,55,.14)}.doorsOff{opacity:.45}@keyframes ggshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}.gg-shake{animation:ggshake .45s ease}.addCart{display:block;width:100%;text-align:center;background:none;border:1px solid var(--gold);border-radius:8px;color:var(--gold);font-weight:800;padding:11px 5px;margin-top:6px;cursor:pointer;font:inherit}#cartBtn{margin-left:auto;background:var(--gold);color:#1c1913;border-radius:8px;font-weight:800;padding:10px 14px;cursor:pointer;border:0}#cartDrawer{position:fixed;inset:0;z-index:60;display:none}#cartDrawer.open{display:block}#cartShade{position:absolute;inset:0;background:rgba(0,0,0,.55)}#cartPanel{position:absolute;top:0;right:0;bottom:0;width:min(430px,94vw);background:#1d2023;border-left:1px solid var(--line);padding:20px;overflow:auto}.cartLine{border-bottom:1px solid var(--line);padding:10px 0}.cartLine .nm{font-weight:700}.qtyBtn{border:1px solid var(--line);border-radius:6px;color:var(--gold);width:30px;height:30px;font-weight:800;cursor:pointer;background:none}#cartCheckout{display:block;width:100%;background:var(--gold);color:#1c1913;font-weight:800;border:0;border-radius:8px;padding:13px;margin-top:14px;cursor:pointer;font:inherit}#cartOrderPanel{margin-top:14px;border:1px dashed var(--gold);border-radius:10px;padding:14px;background:#26292d}#cartOrderPanel h3{color:var(--gold);margin:0 0 10px;font-size:16px}#cartOrderPanel .mailBtn{display:block;text-align:center;background:var(--gold);color:#1c1913;font-weight:800;border-radius:8px;padding:12px;text-decoration:none}#cartOrderPanel .copyBtn{display:block;width:100%;margin-top:8px;background:none;border:1px solid var(--gold);color:var(--gold);font-weight:800;border-radius:8px;padding:11px;cursor:pointer;font:inherit}#cartOrderPanel pre{white-space:pre-wrap;word-break:break-word;background:#14161a;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;max-height:180px;overflow:auto;margin:10px 0 0;color:inherit}</style><style>
+/* ===== publish16 theme + feel pass (staging) — skin/motion only ===== */
+/* Dark shop steel: subtle diamond-plate via CSS gradients only */
+body{background-color:#101214;background-image:linear-gradient(45deg,rgba(255,255,255,.028) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.028) 75%),linear-gradient(-45deg,rgba(255,255,255,.028) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.028) 75%);background-size:24px 24px;background-position:0 0,12px 12px}
+/* Tap feedback: nothing tappable feels dead */
+button,a,summary,.row{transition:transform .09s ease,filter .09s ease}
+button:active,a:active,summary:active{transform:scale(.96);filter:brightness(1.18)}
+.row:active{transform:scale(.995)}
+#cartBtn{display:inline-flex;align-items:center;gap:7px}
+/* Price as a stamped steel tag (punched hole, mono numerals) — text unchanged */
+.price2{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;background:linear-gradient(160deg,#3a3e44,#26292e 55%,#31353b);border:1px solid #565b63;border-radius:6px;padding:5px 12px 5px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(0,0,0,.5);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em}
+.price2::before{content:"";width:9px;height:9px;border-radius:50%;background:#14161a;box-shadow:inset 0 0 0 2px #7d838c,0 0 0 1px rgba(0,0,0,.6);flex:none}
+.price2 small{font-family:system-ui,sans-serif}
+/* Bucket headers as rack labels + weld-bead divider */
+.bucketHead{grid-column:1/-1;margin-top:12px;scroll-margin-top:64px}
+#buckets .bucketHead:first-child{margin-top:0}
+.rackLabel{display:inline-flex;align-items:center;gap:11px;background:linear-gradient(180deg,#33373d,#22252a);border:1px solid #4a4f57;border-radius:5px;padding:7px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:14px;color:#e9e4d4;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.rackLabel::before,.rackLabel::after{content:"";width:6px;height:6px;border-radius:50%;background:#14161a;box-shadow:inset 0 0 0 1.5px #787e87;flex:none}
+.bead{height:7px;margin-top:9px;background-image:radial-gradient(circle at 4px 50%,#9aa0a8 2.1px,rgba(154,160,168,.35) 2.8px,transparent 3.4px);background-size:13px 7px;background-repeat:repeat-x;opacity:.55}
+/* Soapstone chalk note */
+.fine{color:#ddd6c4;opacity:.88;transform:rotate(-.3deg);transform-origin:left center;text-shadow:0 0 1px rgba(255,255,255,.25)}
+/* "Why this one" as a clipped job ticket with dashed perforation edge */
+.fineprint{background:#202329;border:1px solid #43464c;border-top:2px dashed #71767e;border-radius:5px;padding:11px 12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+/* Bucket chips, stuck under the header */
+#chipBar{position:sticky;top:0;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:9px 2px;background:#101214;border-bottom:1px solid var(--line);scrollbar-width:none}
+#chipBar::-webkit-scrollbar{display:none}
+#chipBar[hidden]{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#1d2023;color:#e9e4d4;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer;font:inherit}
+.chip.on{border-color:var(--gold);color:var(--gold);background:#26241c}
+/* Sticky bin bar (the cart, as a steel parts bin rail) */
+#binBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:55;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#2c3036,#1e2126);border:1px solid #565b63;border-top:3px solid #6d7278;border-radius:10px;padding:11px 14px;color:#f5eedd;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.55);cursor:pointer;transform:translateY(160%);transition:transform .25s ease;pointer-events:none}
+#binBar.show{transform:translateY(0);pointer-events:auto}
+#binBar .binGo{color:var(--gold);font-size:12.5px}
+#binBar .binTotal{margin-left:auto;font-variant-numeric:tabular-nums}
+body.hasBin{padding-bottom:66px}
+@keyframes ggBump{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
+.binBump{display:inline-block;animation:ggBump .3s ease}
+/* Arc-strike sparks + flash (spawned by JS, gone in ~400ms) */
+.gg-spark{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:90;background:#ffd98a;box-shadow:0 0 6px 2px rgba(255,190,80,.8);animation:ggSparkFly .34s ease-out forwards}
+@keyframes ggSparkFly{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.gg-flash{position:fixed;border-radius:50%;pointer-events:none;z-index:89;background:radial-gradient(circle,rgba(255,240,200,.95),rgba(255,180,60,.35) 55%,transparent 70%);animation:ggFlash .22s ease-out forwards}
+@keyframes ggFlash{from{opacity:.95;transform:scale(.35)}to{opacity:0;transform:scale(1.25)}}
+@media (prefers-reduced-motion: reduce){#binBar{transition:none}.binBump{animation:none}}
+</style></head>
+<body><div class="wrap">
+<nav aria-label="Shop categories">
+<button id="menu" aria-expanded="false" aria-controls="more"><i></i>Menu</button>
+<button id="coupons" data-group="Coupons">Coupons</button>
+<div class="links"><button data-group="All">All</button><button data-group="Gloves">Gloves</button><button data-group="Welders">Welders</button><button data-group="Grinding">Grinding</button><button data-group="Safety">Safety</button></div>
+</nav>
+<div id="more" hidden><button data-group="MIG">MIG supplies</button><button data-group="TIG">TIG supplies</button><button data-group="Plasma">Plasma</button><button data-group="Shop tools">Shop tools</button>
+<details class="suggest"><summary>Request research</summary><div class="request">
+
+  <p>Save an item to research on this device.</p>
+  <div class="fields">
+    <input id="reqProduct" type="text" placeholder="Product — e.g. flap discs, soapstone, MIG wire">
+    <input id="reqUse" type="text" placeholder="What it's for / must-haves (optional)">
+    <button id="reqBtn">Send</button>
+  </div>
+  <div class="queued" id="reqMsg"></div>
+  
+</div></details></div>
+<header><div class="logo-wrap"><img src="gritgrade-android.png" alt="" width="59" height="59"></div><div><h1>GRIT<span>GRADE</span></h1><p>Big shops have suppliers. Small shops have GRITGRADE.</p></div><button id="cartBtn" type="button"><svg width="17" height="16" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M4 3l1.6 15a2 2 0 0 0 2 1.8h8.8a2 2 0 0 0 2-1.8L20 3"/><path d="M8.6 8v8M12 8v8M15.4 8v8"/></svg>Bin · <span id="cartCount">0</span></button></header>
+<div id="chipBar" hidden></div>
+<main id="catalog">
+<form role="search"><input id="catalogSearch" type="search" aria-label="Search catalog" placeholder="Search tools and supplies"><button>Search</button></form>
+<div class="bar"><h2 id="title">All products</h2><span id="matches" role="status"></span></div>
+<p class="fine">Board prices are full prices — shipping and tax included, nothing added at checkout. We make money only from the membership fee, never from what you buy.</p>
+<div id="buckets"></div>
+<p id="empty" hidden>No matches. <button data-group="All">Show all products</button></p>
+<div id="researchPanel" hidden style="margin-top:14px;background:#1d2023;border:1px solid var(--line);border-radius:12px;padding:20px 22px"><p style="margin:0 0 14px">Request it and GRITGRADE will research it like a list item — best landed price, checked the same way as everything on this board.</p><a id="researchBtn" class="buyNow" href="#" style="text-decoration:none">Request this item</a></div>
+</main><section id="order" style="margin-top:48px;background:#1d2023;border:1px solid var(--line);border-radius:12px;padding:24px 22px"><h2 style="color:var(--gold);margin-top:0">Order through GRITGRADE</h2><p>Members: fill your shop's details in once — they're saved on this device and ride along with every request, so you never retype them. Not a member yet? Send a request anyway — your first list is worked free.</p><div class="fields"><label style="display:block;flex:1 1 200px">Shop name<input id="ordShop" type="text" autocomplete="organization" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 200px">Your name<input id="ordName" type="text" autocomplete="name" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 200px">Email<input id="ordEmail" type="email" autocomplete="email" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 200px">Phone (optional)<input id="ordPhone" type="tel" autocomplete="tel" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 100%">Ship-to street address<input id="ordStreet" type="text" autocomplete="street-address" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 160px">City<input id="ordCity" type="text" autocomplete="address-level2" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 90px">State<input id="ordState" type="text" autocomplete="address-level1" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 110px">ZIP<input id="ordZip" type="text" autocomplete="postal-code" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 100%">Item requested<textarea id="ordItem" rows="3" style="display:block;width:100%;box-sizing:border-box;border-radius:8px;background:#faf7f0;color:#222;padding:12px;font-size:16px;font-family:inherit"></textarea></label><label style="display:block;flex:1 1 110px">Quantity<input id="ordQty" type="text" inputmode="numeric" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 200px">Notes (optional)<input id="ordNotes" type="text" style="display:block;width:100%;box-sizing:border-box"></label></div><button id="ordSend" type="button" style="background:var(--gold);border:0;border-radius:8px;color:#1c1913;font-weight:800;padding:12px 16px;cursor:pointer;margin-top:14px">Send request</button><p style="color:var(--muted);font-size:12px;margin-bottom:0">Your email app will open with the request filled in — just press send. Nothing is ordered until GRITGRADE confirms the final landed price with you.</p></section> <section class="membership" style="margin-top:48px;background:#1d2023;border:1px solid var(--line);border-radius:12px;padding:24px 22px">   <h2 style="color:var(--gold);margin-top:0">GRITGRADE Membership — a purchasing department for lean shops</h2>   <p>GRITGRADE is a purchasing department for lean welding shops. Members send their list — consumables, PPE, equipment — and GRITGRADE finds the best landed buy: the whole cost, price plus shipping, judged criteria first. The pick on this board is the pick a member gets.</p>   <p><strong>Membership is $50/year, flat.</strong> Send lists as often as you need during the year. That is the whole fee.</p><p style="margin:18px 0 4px"><a id="joinStandard" class="joinBtn" href="#">Join GRITGRADE — $50/year</a><a id="joinFounding" class="joinBtn joinAlt" href="#">Founding member — $25 first year</a></p><p style="color:var(--muted);font-size:12px;margin:4px 0 0">Joining starts with your list — or skip it and go straight to payment. The founding rate covers the first 10 shops; after that, membership is $50/year. Prefer to talk it through first? Email still works — send your list to <a href="mailto:gritgrade.co@gmail.com">gritgrade.co@gmail.com</a> and it gets worked the same way.</p><div id="joinListStep" style="display:none;margin:18px 0 4px;background:#26292d;border:1px dashed var(--gold);border-radius:10px;padding:18px">
+<h3 style="margin-top:0;color:var(--gold)">First — what are you paying now in your shop?</h3>
+<p id="gateItem" style="display:none;color:var(--gold);font-weight:700"></p>
+<p>Submit your products and what you pay for them now, and see how much you're saving a year with GRITGRADE — the math runs on your own numbers, not ours.</p>
+<p>We also provide a report so you're able to see the true value — your list, priced out both ways, yours to keep.</p>
+<p>Everything on GRITGRADE is always updating — if today the price was this and tomorrow it's slightly different, it's because we're constantly updating.</p>
+<p style="margin:14px 0 0;font-weight:700">Pick your membership first:</p><div class="tierPick" id="tierPick"><button type="button" class="tierOpt" id="tierFounding"><strong>Founding member — $25</strong><span>First year at $25 · first 10 shops only · renews at $50/year</span></button><button type="button" class="tierOpt" id="tierStandard"><strong>Standard member — $50/year</strong><span>The regular membership, $50 a year</span></button></div><p id="joinDoors" class="doorsOff" style="margin:14px 0 4px"><a id="joinSendList" class="joinBtn" href="#">Send my list</a><a id="joinSkip" class="joinBtn joinAlt" href="https://buy.stripe.com/aFaaEW0M72Wu2wf9yu7N601">Skip, just join</a></p>
+<p style="color:var(--muted);font-size:12px;margin:4px 0 0">"Send my list" takes you to the list form — email it in and we price it against the board. "Skip, just join" goes straight to payment, and your member buy links come with your membership.</p>
+</div>   <p><strong>We make money only from the membership fee. Never from what you buy.</strong></p>   <p>If GRITGRADE doesn’t save you at least your fee in your first year, your second year is free.</p>   <h3>How it works</h3>   <ol>     <li>Send your list.</li>     <li>Get back the recommended buy, with the total landed cost and why it won.</li>     <li>GRITGRADE places the order in your name, shipped to your shop. No markup on the products — the $50 is the whole fee.</li>   </ol>   <p>Requests are private. Your list goes nowhere else.</p>   <p><strong>No more hunting for pricing. Always paying for the value.</strong></p>   <p>To join, or to send a list: email <a href="mailto:gritgrade.co@gmail.com">gritgrade.co@gmail.com</a></p> </section> <section id="cancelMembership" style="margin-top:24px;background:#1d2023;border:1px solid var(--line);border-radius:12px;padding:24px 22px"><h2 style="color:var(--gold);margin-top:0">Already a member?</h2><p>Cancel anytime — switch off your renewal right here, no email, no phone call, no questions. You keep your membership through the end of the year you paid for; it just won’t renew.</p><p style="margin:14px 0 0"><a class="joinBtn" href="https://billing.stripe.com/p/login/eVq9ASgL568GeeXcKG7N600">Manage or cancel your membership</a></p></section> <footer>>GRITGRADE · Michigan<br>Confirm the final price with the seller before ordering.</footer></div>
+<script id="order-cost">
+function currentOffer(c,now=Date.now()){
+ if(!c||typeof c.checked!=='string'||!c.terms||!/^[-_A-Za-z0-9]{2,48}$/.test(c.code||'')||!/^https:\/\//.test(c.source||''))return false;
+ const checked=Date.parse(c.checked);
+ return checked<=now && now-checked<7*86400000 && (!c.expires||now<Date.parse(c.expires));
+}
+function orderCost(q){
+ if(!q || (q.condition!=null && typeof q.condition!=='string') || !['item','discount','shipping','fees'].every(k=>Number.isSafeInteger(q[k])&&q[k]>=0)
+    || q.item<=q.discount || !Number.isFinite(q.units)||q.units<=0
+    || !/^\d{5}$/.test(q.zip)||!/^([A-Z]{2})$/.test(q.state)||typeof q.source!=="string"||!q.source.startsWith('https://')||!q.unit||!q.spec||!q.seller||!/^\d{4}-\d\d-\d\d$/.test(q.date)
+    || !['delivery','pickup'].includes(q.mode)||typeof q.evidence!=='string'||!q.evidence.trim())return null;
+ if(!['single','bulk','combined'].includes(q.order)||!Number.isSafeInteger(q.minimum)||q.minimum<0||
+    !Number.isFinite(q.minUnits)||q.minUnits<=0||q.units<q.minUnits||
+    (q.order!=='single'||q.minimum||q.minUnits>1)&&!q.condition?.trim())return null;
+ const subtotal=q.item-q.discount+q.shipping+q.fees;
+ if(q.order==='combined'||q.item-q.discount<q.minimum)return null;
+ const estimated=q.tax==null;
+ if(estimated && (q.state!=='MI'||!Number.isSafeInteger(q.taxable)||q.taxable<0||q.taxable>subtotal))return null;
+ const tax=estimated?Math.round(q.taxable*6/100):q.tax;
+ if(!Number.isSafeInteger(tax)||tax<0)return null;
+ const total=subtotal+tax;
+ if(!Number.isSafeInteger(total)||(!estimated && q.checkout!==total))return null;
+ if(q.coupon){
+  const c=q.coupon;
+  if(!currentOffer(c)||estimated||c.status!=='tested'||!Number.isSafeInteger(c.before)||c.before<=total||
+     c.checked.slice(0,10)!==q.date||Date.now()-Date.parse(c.checked)>=86400000||!q.condition)return null;
+ }
+ return {tax,total,perUnit:total/q.units,estimated};
+}
+</script>
+<script id="payment-links">
+/* =====================================================================
+   GRITGRADE ONE-TAP CHECKOUT - PAYMENT LINK CONFIG
+   All values below are LIVE Stripe payment links (minted Dec 24,
+   2026; full map in item-links.json + BUILD-NOTES.md in this folder).
+   MEMBER GATE: on this public page, board Buy buttons never open an
+   item link directly - they route to the join flow (ggJoinGate,
+   below). Raw item links are members-only (welcome email / member
+   book). Join buttons open the list step first, with a "Skip, just
+   join" door straight to membership checkout.
+   MEMBER UNLOCK (Dec 25, 2026): a member who opens the site through
+   their unlock link (/?member=<token>, sent in the welcome email)
+   gets a ggMember flag on that device; from then on Buy goes
+   straight to the item checkout and the join pitch is hidden. The
+   flag is a convenience only - the real membership record is the
+   Stripe payment plus the member book.
+   ===================================================================== */
+window.PAYMENT_LINKS={
+ membershipStandard:'https://buy.stripe.com/aFaaEW0M72Wu2wf9yu7N601', /* Join GRITGRADE - $50/year */
+ membershipFounding:'https://buy.stripe.com/eVq9ASgL568GeeXcKG7N600', /* Founding member - $25 first year, first 10 shops */
+ items:{
+  'gloves:pip':'https://buy.stripe.com/eVq9AS1QbdB83Aj4ea7N61U',
+  'strip:ebayblue':'https://buy.stripe.com/14A00i3Yj54C3Aj6mi7N61V',
+  'tips045:usweld':'https://buy.stripe.com/aFafZgdyTgNk3Aj11Y7N61W',
+  'tips035:usweld':'https://buy.stripe.com/eVq14m9iDfJg5Ir4ea7N61X',
+  'spatter:weldkleen-gal':'https://buy.stripe.com/7sYfZgeCX9kSc6P6mi7N61Y',
+  'spatter:weldkleen-5gal':'https://buy.stripe.com/cNiaEWamH8gO7QzcKG7N61Z',
+  'gauntlet:hf39664':'https://buy.stripe.com/eVq5kC8ezeFc7QzeSO7N620',
+  'gauntlet:tillman50xl':'https://buy.stripe.com/cNifZg0M77cK6Mv2627N621',
+  'gauntlet:tillman750':'https://buy.stripe.com/28EcN43YjaoW3Ajh0W7N622',
+  'tungsten:patriot':'https://buy.stripe.com/fZu00iamH2Wu9YHaCy7N623',
+  'tungsten:midwest':'https://buy.stripe.com/bJe3cudyT8gOgn5bGC7N624',
+  'cups:ck10n47':'https://buy.stripe.com/9B628qbqLdB8c6P3a67N625',
+  'plasma:45xp':'https://buy.stripe.com/bJe6oGeCXfJg2wfeSO7N626',
+  'plasma:85sync':'https://buy.stripe.com/eVq28qcuPfJgdaTaCy7N60p',
+  'plasmacons:aftermarket':'https://buy.stripe.com/28E4gygL59kS4EnfWS7N627',
+  'wirewheel:hf':'https://buy.stripe.com/3cI14m52n7cKdaTh0W7N628',
+  'wirewheel:benchmark':'https://buy.stripe.com/eVqcN4cuP1Sq9YH5ie7N629',
+  'wirewheel:wolverine':'https://buy.stripe.com/28E14m8ez0Omgn54ea7N62a',
+  'wirewheel:roughneck':'https://buy.stripe.com/bJefZg66raoW7Qz6mi7N62b',
+  'soap:hobart7':'https://buy.stripe.com/fZubJ0dyTbt09YH4ea7N62c',
+  'soap:best144':'https://buy.stripe.com/cNi7sKbqL8gO8UD6mi7N62d',
+  'soap:holder-hobart':'https://buy.stripe.com/bJedR8gL5gNk0o73a67N62e',
+  'soap:markal144':'https://buy.stripe.com/8x24gydyTdB88UDdOK7N62f',
+  'paint:markal-silver96967':'https://buy.stripe.com/14A4gycuPdB87Qz2627N62g',
+  'paint:markal-white96820':'https://buy.stripe.com/eVq7sKamH1Sq1sbeSO7N62h',
+  'paint:hobart-white':'https://buy.stripe.com/dRmfZg8ez40yb2LdOK7N62i',
+  'mag:clamp-ebay5':'https://buy.stripe.com/7sY28q66r68G8UDeSO7N62j',
+  'mag:berger35':'https://buy.stripe.com/6oU00i3Yj2Wu8UD11Y7N62k',
+  'mag:hobart-xl':'https://buy.stripe.com/14A14mdyTaoW2wffWS7N62l',
+  'mag:bremen11':'https://buy.stripe.com/14A7sKdyT1Sqgn56mi7N62m',
+  'mag:stronghand-msa46hd':'https://buy.stripe.com/14AdR83Yj8gO2wf8uq7N62n',
+  'mag:magswitch-mini':'https://buy.stripe.com/bJe9ASamHaoW2wfh0W7N62o',
+  'glasses:benchmark':'https://buy.stripe.com/aFa9ASbqL54Cfj1fWS7N62p',
+  'glasses:ztek':'https://buy.stripe.com/aFafZg2Ufcx4c6P6mi7N62q',
+  'glasses:miller':'https://buy.stripe.com/bJebJ01Qb40y3Aj8uq7N62r',
+  'resp:miller':'https://buy.stripe.com/9B6fZg2Uf0Om3Aj6mi7N62s',
+  'resp:7502cyber':'https://buy.stripe.com/9B600ieCX40y0o7cKG7N62t',
+  'p100:2091':'https://buy.stripe.com/eVq8wO7av40ydaTdOK7N62u',
+  'p100:2097':'https://buy.stripe.com/9B63cu52n40y2wfeSO7N62v',
+  'p100:miller':'https://buy.stripe.com/28EbJ066raoW6Mv2627N62w',
+  'grinder:he61p':'https://buy.stripe.com/28E3cueCX0Om2wf5ie7N62x',
+  'grinder:3670':'https://buy.stripe.com/8x2fZg52n0Omb2L8uq7N62y',
+  'grinder:9565cv':'https://buy.stripe.com/7sY3cufH1dB83AjfWS7N62z',
+  'welder:ironman240used':'https://buy.stripe.com/aFa3cugL5fJg9YH6mi7N62A',
+  'welder:ironman240':'https://buy.stripe.com/bJe3cu52n40y2wfeSO7N62B',
+  'welder:350p':'https://buy.stripe.com/8x214m2Uf8gOc6PbGC7N62C',
+  'nozzle:weldfore5818c':'https://buy.stripe.com/aFa14m1Qb54C1sb6mi7N62D',
+  'nozzle:cyberweld5818c':'https://buy.stripe.com/8x2bJ0eCX68Gb2L3a67N62E',
+  'diffuser:smartweld-ds1':'https://buy.stripe.com/3cI3cu2Uf2Wu8UDcKG7N62F',
+  'diffuser:bakers-ds1':'https://buy.stripe.com/4gM8wO52nfJg4En4ea7N62G',
+  'liner:weldingcity44115-5pk':'https://buy.stripe.com/6oUbJ0bqLcx48UD7qm7N62H',
+  'liner:genuine44115-ebay':'https://buy.stripe.com/9B68wO1QbaoWdaTbGC7N62I',
+  'liner:ld3a15-cyberweld':'https://buy.stripe.com/4gM9AS8ezaoWfj12627N62J',
+  'insulator:wc4523r-5pk':'https://buy.stripe.com/8x25kCfH1fJg8UD4ea7N62K',
+  'insulator:wc4423r-5pk':'https://buy.stripe.com/9B628q2Uf8gO6Mv2627N62L',
+  'insulator:cyberweld4523r':'https://buy.stripe.com/28E9ASdyTgNk6MvcKG7N62M',
+  'insulator:cyberweld4423r':'https://buy.stripe.com/eVq7sKbqLdB8eeXcKG7N62N',
+  'tipclean:moderntrail-2pk':'https://buy.stripe.com/14A9AS9iD8gOdaT4ea7N62O',
+  'tipclean:mk-13in1':'https://buy.stripe.com/fZu4gygL52Wu6MvfWS7N62P',
+  'tipclean:forney-reg':'https://buy.stripe.com/4gM8wO3Yjcx40o78uq7N62Q',
+  'tips030:usweld10':'https://buy.stripe.com/5kQ9AS7avaoWeeX2627N62R',
+  'tips030:usweld20':'https://buy.stripe.com/6oUeVc52ncx46Mv4ea7N62S',
+  'tips030:ioc-genuine10':'https://buy.stripe.com/9B68wObqL68G4En2627N62T',
+  'tips023:weldingcity25':'https://buy.stripe.com/6oU9AS3Yjcx46Mv9yu7N62U',
+  'tips023:bernard-ioc':'https://buy.stripe.com/8x2eVcamH7cKdaT6mi7N62V',
+  'rolls:profax079595':'https://buy.stripe.com/dRmbJ0fH1gNkfj1dOK7N62W',
+  'rolls:miller190300':'https://buy.stripe.com/cNi6oG8ezdB84EncKG7N62X',
+  'rolls:miller079607':'https://buy.stripe.com/eVq4gy7avdB8daT4ea7N61s',
+  'er70s6:powerweld33':'https://buy.stripe.com/9B69AS0M7dB8eeX5ie7N62Y',
+  'e71tgs:findmall10':'https://buy.stripe.com/4gM14m66r8gO2wfeSO7N62Z',
+  'e71tgs:yeswelder10':'https://buy.stripe.com/cNicN40M77cK6Mv11Y7N630',
+  'alumig:htp5356-1lb':'https://buy.stripe.com/5kQdR81QbaoW2wfbGC7N631',
+  'alumig:htp4043-1lb':'https://buy.stripe.com/4gM14m66rdB89YHcKG7N632',
+  'alumig:lincoln4043-1lb':'https://buy.stripe.com/eVq8wOeCX54C5Ir9yu7N633',
+  'ss308:findmall10':'https://buy.stripe.com/3cI28qcuP40yeeX3a67N634',
+  'ss308:bluedemon10':'https://buy.stripe.com/bJe6oG9iDdB81sb11Y7N635',
+  'guides:kp2531-1':'https://buy.stripe.com/14A5kC1Qb40yc6P11Y7N61I',
+  'spoolad:kh720':'https://buy.stripe.com/aFadR80M7eFc2wf9yu7N636',
+  'cup:eisen10pack':'https://buy.stripe.com/7sY8wO52n2Wugn5fWS7N63b',
+  'cup:hercules73048':'https://buy.stripe.com/9B6eVcgL5dB8eeXaCy7N63c',
+  'cup:hercules73051':'https://buy.stripe.com/5kQeVc66r2Wub2L9yu7N63d',
+  'gun:usweld-q30':'https://buy.stripe.com/aFaeVc1QbeFc8UD5ie7N63e',
+  'gun:bernard-q3015h':'https://buy.stripe.com/fZu28q66r54Cfj1dOK7N63f',
+  'lubepads:generic36':'https://buy.stripe.com/bJeaEW7av68Ggn55ie7N63g',
+  'lubepads:weldaid007061':'https://buy.stripe.com/28EbJ00M7gNk3AjbGC7N63h',
+  'lubepads:weldaid007060':'https://buy.stripe.com/3cIaEW52n7cK0o72627N63i',
+ }
+};
+/* Items that come in sizes. On the member checkout for these five
+   items, Stripe collects the size in a required "Size" custom field.
+   On this public page, the selector's chosen size rides into the join
+   gate note so the member's pick is on the record from the first tap.
+   Items whose size is already part of the product name (Tillman 50XL,
+   contact tips) get no selector - the size IS
+   the product there. */
+window.ITEM_SIZES={
+ 'gloves:pip':['M','L','XL','2XL'],
+ 'gloves:atlas':['M','L','XL','2XL'],
+ 'gloves:helix':['M','L','XL','2XL'],
+ 'gauntlet:hf39664':['L','XL'],
+ 'gauntlet:tillman750':['L','XL']
+};
+/* Member unlock (Dec 25, 2026): opening the site with
+   ?member=<token> sets a ggMember flag in localStorage on this
+   device, then the token is stripped from the address bar. In
+   member state, Buy buttons go straight to the item's Stripe
+   checkout (same tab) and the join pitch in the Membership section
+   is replaced with a quiet member note. The token/flag is a
+   convenience, NOT a security boundary - the real membership
+   record is the Stripe payment plus the member book. */
+(function(){
+ var GG_MEMBER_TOKEN='7469538726b91ebd379e2a1c';
+ try{
+  var q=new URLSearchParams(window.location.search);
+  if(q.get('member')===GG_MEMBER_TOKEN){
+   try{localStorage.setItem('ggMember','1');}catch(e){}
+   q.delete('member');
+   var qs=q.toString();
+   history.replaceState(null,'',window.location.pathname+(qs?'?'+qs:'')+window.location.hash);
+  }
+ }catch(e){}
+ window.ggIsMember=function(){try{return localStorage.getItem('ggMember')==='1';}catch(e){return false;}};
+ if(window.ggIsMember()){
+  var sec=document.querySelector('section.membership');
+  if(sec){
+   Array.prototype.slice.call(sec.children).forEach(function(k){k.style.display='none';});
+   var note=document.createElement('p');
+   note.id='ggMemberNote';
+   note.style.cssText='color:var(--muted);font-size:13px;margin:0';
+   note.textContent='Member \u2014 you\u2019re all set. Buy buttons on the board go straight to checkout.';
+   sec.appendChild(note);
+  }
+ }
+})();
+/* Join flow + member gate (Dec 24, 2026):
+   - Tapping a Join button opens the list step first (the
+     #joinListStep panel in the Membership section): "What are you
+     paying now in your shop?" Two doors: "Send my list" (the email
+     list path - scrolls to the order form) or "Skip, just join"
+     (straight to that tier's Stripe membership checkout).
+   - Board Buy buttons never open a raw item link on this public
+     page. Item buy links are members-only (welcome email / member
+     book). A public Buy tap calls window.ggJoinGate, which opens
+     the same list step with the picked item noted. */
+(function(){
+ var tier=null;
+ function showGate(itemLabel){
+  var p=document.getElementById('joinListStep');if(!p)return;
+  var pick=document.getElementById('gateItem');
+  if(pick){
+   if(itemLabel){pick.textContent='You picked: '+itemLabel+'. Join first \u2014 members buy at the board price, and this item\u2019s buy link comes with your membership.';pick.style.display='';}
+   else{pick.style.display='none';}
+  }
+  p.style.display='';
+  p.scrollIntoView({behavior:'smooth'});
+ }
+ window.ggJoinGate=function(itemLabel){showGate(itemLabel||'');};
+ function choose(key){
+  tier=key;
+  var f=document.getElementById('tierFounding'),st=document.getElementById('tierStandard');
+  if(f){f.classList.toggle('sel',key==='membershipFounding');}
+  if(st){st.classList.toggle('sel',key==='membershipStandard');}
+  var sk=document.getElementById('joinSkip');if(sk&&window.PAYMENT_LINKS[key]){sk.setAttribute('href',window.PAYMENT_LINKS[key]);}
+  var d=document.getElementById('joinDoors');if(d){d.classList.remove('doorsOff');}
+ }
+ function needPick(){
+  var tp=document.getElementById('tierPick');if(!tp)return;
+  tp.scrollIntoView({behavior:'smooth',block:'center'});
+  tp.classList.remove('gg-shake');void tp.offsetWidth;tp.classList.add('gg-shake');
+ }
+ var tf=document.getElementById('tierFounding');if(tf){tf.addEventListener('click',function(){choose('membershipFounding');});}
+ var ts=document.getElementById('tierStandard');if(ts){ts.addEventListener('click',function(){choose('membershipStandard');});}
+ function wireJoin(id,key){
+  var b=document.getElementById(id);if(!b)return;
+  b.addEventListener('click',function(e){e.preventDefault();choose(key);showGate('');});
+ }
+ wireJoin('joinStandard','membershipStandard');
+ wireJoin('joinFounding','membershipFounding');
+ var skip=document.getElementById('joinSkip');
+ if(skip){skip.addEventListener('click',function(e){e.preventDefault();if(!tier){needPick();return;}var url=window.PAYMENT_LINKS[tier];if(url&&/^https:\/\//.test(url)){window.location.href=url;}});}
+ var send=document.getElementById('joinSendList');
+ if(send){send.addEventListener('click',function(e){e.preventDefault();if(!tier){needPick();return;}var o=document.getElementById('order');if(o){o.scrollIntoView({behavior:'smooth'});}});}
+})();
+</script>
+<script>
+/* Board data — mirrors the hidden sheet columns (category, tier, name, price, unit, why).
+   Swap BOARD for a sheet feed later; rendering stays the same. */
+var BOARD=[{"cat": "Work Gloves", "rows": [{"id": "gloves:pip", "img": "https://ptcleaningsupply.com/cdn/shop/files/pip-39-c122-latex-coated-cottonpoly-gloves-medium-10-gauge-naturalblue-12-pairs-2.jpg?v=1715093092&width=120", "tier": "Budget", "name": "PIP 39-C122", "price": 25.98, "unit": "for 12 pairs", "deal": "$2.17 per pair · full price — everything included", "why": "Sold by the dozen only — one dozen on its own pays shipping. The button price is that full cost for 12 pairs, shipping and tax included.", "offer": {"code": "FREESHIP", "terms": "Free shipping on eligible orders of $99 or more", "checked": "2026-12-21T12:00:00-05:00"}}]}, {"cat": "Strip Discs", "rows": [{"id": "strip:ebayblue", "img": "https://i.ebayimg.com/images/g/qmMAAOSwnZ9mOeo9/s-l140.jpg", "tier": "Mid", "name": "Generic 20-pack blue, 4.5 in", "price": 28.73, "unit": "for 20 discs", "why": "Decent disc. Paying more for a bigger disc most grinders do not need.", "deal": "$1.44 per disc · full price — everything included"}]}, {"cat": "Contact Tips .045", "rows": [{"id": "tips045:usweld", "img": "https://www.zoro.com/static/cms/product/large/Z_pOtxlcpEx-.JPG", "tier": "GRITGRADE Pick", "name": "USWELD T-045 30-pack", "price": 37.09, "unit": "for 30 tips", "why": "$34.99 free shipping. Brand-blind: all tips wear the same, per-tip landed decides.", "deal": "$1.24 per tip · full price — everything included"}]}, {"cat": "Contact Tips .035", "rows": [{"id": "tips035:usweld", "img": "https://www.zoro.com/static/cms/product/large/Z_pOtxlcpEx-.JPG", "tier": "GRITGRADE Pick", "name": "USWELD T-035 30-pack", "price": 37.09, "unit": "for 30 tips", "why": "$34.99 free shipping. Same rule as .045: cheapest true slip-in per tip wins.", "deal": "$1.24 per tip · full price — everything included"}]}, {"cat": "Anti-Spatter Spray", "rows": [{"id": "spatter:weldkleen-gal", "img": "https://i5.walmartimages.com/seo/Weld-Kleen-Anti-Splatter-350-Bottle-1-gal-007090_f1714ffd-d002-4c34-bc42-6a2a425c0389.5bfefeee4f16c4a41562f561ea004d45.jpeg?odnHeight=120&odnWidth=120&odnBg=FFFFFF", "tier": "GRITGRADE Pick", "name": "Weld-Kleen 350, 1 gal", "price": 30.29, "unit": "for 128 oz", "deal": "$0.24 per oz · full price — everything included", "why": "One gallon at $22.59 plus $5.99 shipping and tax — the button price is the full total. Water-based and silicone-free."}, {"id": "spatter:weldkleen-5gal", "img": "https://i5.walmartimages.com/asr/e8242482-933e-44a3-a235-18d1618832ed.637e9df79e0a3b84168356428fb4d123.jpeg?odnHeight=120&odnWidth=120&odnBg=FFFFFF", "tier": "Bulk", "name": "Weld-Kleen 350, 5 gal", "price": 108.54, "unit": "for 640 oz", "why": "$103.24 with free shipping (tax in the button price) — cheapest per oz anywhere. Years of supply — store where it will not freeze.", "deal": "$0.17 per oz · full price — everything included"}]}, {"cat": "Leather Welding Gloves", "rows": [{"id": "gauntlet:hf39664", "img": "https://www.harborfreight.com/media/catalog/product/3/9/39664_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=120&width=120&canvas=120:120", "tier": "Budget", "name": "Welding gloves 39664, 14 in", "price": 17.26, "unit": "1 pair", "deal": "Full price — everything included, nothing added at checkout", "why": "Split cowhide with a flannel lining. If you order online, check shipping and tax before comparing prices."}, {"id": "gauntlet:tillman50xl", "img": "https://atlasweldsus.com/cdn/shop/files/tillman-50xl-premium-top-grain-and-split-cowhide-welding-gloves-mig-xlargeatlas-welding-supply-623045.jpg?v=1743012077&width=120", "tier": "GRITGRADE Pick", "name": "Tillman 50XL top/split cowhide, XL", "price": 34.97, "unit": "1 pair", "deal": "Full price — everything included, nothing added at checkout", "why": "We like the flexibility for TIG and MIG. One pair delivered solo — the button price is the whole cost, shipping and tax included."}, {"id": "gauntlet:tillman750", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/gloves-tillman-premium-elkskin-stick-welding-gloves-750-1230937408.jpg?v=1775094370&width=120", "tier": "Pro", "name": "Tillman 750 elkskin, 14 in", "price": 45.49, "unit": "1 pair", "deal": "Full price — everything included, nothing added at checkout", "why": "Elkskin stays soft after heat. One pair delivered solo — shipping is in the button price."}]}, {"cat": "TIG Tungsten 3/32", "rows": [{"id": "tungsten:patriot", "img": "https://i.ebayimg.com/images/g/hBcAAOSwnihd5~uP/s-l140.jpg", "tier": "GRITGRADE Pick", "name": "Patriot WL20 3/32 x 7 in, 10-pack", "price": 42.39, "unit": "for 10 rods", "why": "$38.99 free shipping, 561 sold. Cheapest true WL20 landed anywhere; point-holding is the open shop question.", "deal": "$4.24 per rod · full price — everything included"}, {"id": "tungsten:midwest", "img": "https://cdn.shopify.com/s/files/1/0663/7286/2054/files/all_colors_electrodes_arch__91750.jpg?v=1776427374&width=120", "tier": "Pro", "name": "Midwest Tungsten WL20 3/32 x 7 in, 10-pack", "price": 63.59, "unit": "for 10 rods", "why": "$59.99 with free shipping, 2,181 sold. The trusted-brand lane; never buy it solo direct.", "deal": "$6.36 per rod · full price — everything included"}]}, {"cat": "TIG Cups + Gas Lens", "rows": [{"id": "cups:ck10n47", "img": "https://cdn.shopify.com/s/files/1/0682/1865/0911/files/alumina_nozzles_3_32092960-affa-4d68-904e-82b2aacbaee6.jpg?v=1692909110&width=120", "tier": "GRITGRADE Pick", "name": "CK alumina #7 standard fit, 10-pack", "price": 20.14, "unit": "for 10 cups", "deal": "$2.01 per cup · full price — everything included", "why": "One 10-pack delivered solo — shipping and tax are in the button price. Fits 17, 18 and 26 torches."}]}, {"cat": "Plasma Cutters", "rows": [{"id": "plasma:45xp", "img": "https://i.ebayimg.com/images/g/DgcAAeSwxiprA9ag/s-l140.webp", "tier": "GRITGRADE Pick", "name": "Used Hypertherm Powermax 45 XP", "price": 1696.0, "unit": "", "why": "Free shipping, 30-day returns, seller pays return shipping. Gouging, long life, cheap consumables — not 1-in production. Confirm hand vs machine torch before buying.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "plasma:85sync", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/welders-hypertherm-powermax85-sync-plasma-cutter-w-75-degree-handheld-torch-1205646437.jpg?v=1763556243&width=120", "tier": "Pro", "name": "Powermax85 SYNC hand torch", "price": 5500.0, "unit": "", "why": "Comfortable 1-in recommended cut, 6-yr warranty. Table-ready CPC machine torch $5,750. Freight is in the button price.", "deal": "Full price — everything included, nothing added at checkout"}]}, {"cat": "Plasma Consumables", "rows": [{"id": "plasmacons:aftermarket", "img": "https://i.ebayimg.com/images/g/ueAAAeSwhYVqFqDa/s-l140.webp", "tier": "GRITGRADE Pick", "name": "Duramax 45 XP aftermarket sets, 20-pack", "price": 64.53, "unit": "for 20 sets", "why": "$60.88 before tax for 20 electrode+nozzle sets, US stock, free returns. Table and gouging work.", "deal": "$3.23 per set · full price — everything included"}]}, {"cat": "Wire Wheels 4.5 in", "rows": [{"id": "wirewheel:hf", "img": "https://www.harborfreight.com/media/catalog/product/7/3/73035_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=68&width=68&canvas=68:68", "tier": "Budget", "name": "Hercules 4-1/2 twist knot", "price": 19.06, "unit": "1 pickup", "why": "True 4.5 in, 12,500 RPM, in stock locally.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "wirewheel:benchmark", "img": "https://cdn.shopify.com/s/files/1/1592/5457/products/TOP_706a9378-054e-4f26-8e6a-5d0ddd8ec95c.png?v=1738254259&width=120", "tier": "Mid", "name": "Benchmark 4-1/2 twist knot carbon", "price": 21.22, "unit": "1 wheel", "deal": "Full price — everything included, nothing added at checkout", "why": "One wheel delivered solo — the flat shipping is in the button price."}, {"id": "wirewheel:wolverine", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/abrasives-weiler-wolverine-stringer-bead-wheel-4-steel-36218-1240699304.jpg?v=1779919152&width=120", "tier": "GRITGRADE Pick", "name": "Weiler Wolverine stringer 4 in 36218", "price": 27.59, "unit": "1 wheel", "deal": "Full price — everything included, nothing added at checkout", "why": "Another listing had it at $13.69 with a $50 order. The button price is one wheel delivered solo, shipping and tax included."}, {"id": "wirewheel:roughneck", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/abrasives-weiler-roughneck-jr-stringer-bead-wheel-4-1-2-steel-13232-1264963065.jpg?v=1793130429&width=120", "tier": "Pro", "name": "Weiler Roughneck Jr 4-1/2 stringer", "price": 38.99, "unit": "1 wheel", "deal": "Full price — everything included, nothing added at checkout", "why": "One wheel delivered solo — shipping and tax are in the button price."}]}, {"cat": "Wire Cup Brushes", "rows": [{"id": "cup:eisen10pack", "img": "https://assets.northerntool.com/cdn-cgi/image/fit=scale-down,width=2000/products/781/images/7817777.jpg", "tier": "Budget", "name": "EISEN twisted knotted wire cup brush, 3 in — 10-pack", "price": 45.31, "unit": "for 10 brushes", "deal": "$4.53 per brush · full price — everything included", "why": "Ten knot cups for about what two name-brand singles cost — $4.53 a brush with shipping and tax in. Twisted knot .020 in carbon steel wire, 5/8-11 arbor, 12,500 RPM max, printed right in the published spec table. Honest note: this is a retailer's house brand with no durability track record yet — it is boarded as a verified-spec consumable, not a proven buy-once brush. The specs check out; the price is the one the shop asked for."}, {"id": "cup:hercules73048", "img": "https://www.harborfreight.com/media/catalog/product/7/3/73048_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=120&width=120&canvas=120:120", "tier": "GRITGRADE Pick", "name": "Hercules twist knot carbon steel wire cup brush, 3 in", "price": 8.47, "unit": "1 brush", "deal": "Full price — tax included, store pickup", "why": "The proven single. Twist-knot .020 in carbon steel wire, 5/8-11 arbor, 12,500 RPM max — and the ratings back it up: 4.6 stars across 24 reviews, with owners comparing it to the domestic brands. One brush, pickup price with tax in — the cheapest knot cup with a real track record behind it."}, {"id": "cup:hercules73051", "img": "https://www.harborfreight.com/media/catalog/product/7/3/73051_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=120&width=120&canvas=120:120", "tier": "Pro", "name": "Hercules twist knot stainless steel wire cup brush, 3 in", "price": 11.65, "unit": "1 brush", "deal": "Full price — tax included, store pickup", "why": "Stainless is the pro move: .020 in stainless twist-knot wire does not contaminate stainless work the way carbon wire does. 3 in cup, 5/8-11 arbor, 12,500 RPM max, 4.8 stars. The name-brand stainless twin runs $28.59 for the same job — this one does it at $11.65, tax in."}]}, {"cat": "Soapstone + Chalk", "rows": [{"id": "soap:hobart7", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-hobart-flat-soapstone-refills-770088-1232513112.jpg?v=1776289509&width=120", "tier": "Budget", "name": "Hobart Flat Soapstone Refills 770088 — 7-pack", "price": 14.84, "unit": "for 7 sticks", "deal": "$2.12 per stick · full price — everything included", "why": "One seven-pack delivered solo — shipping is in the button price."}, {"id": "soap:best144", "img": "https://i.ebayimg.com/images/g/H28AAOSwrUNm~KLt/s-l140.webp", "tier": "Mid", "name": "Best Welds FL-5 Flat Soapstone — 144-pack", "price": 33.91, "unit": "for 144 sticks", "why": "31.99 free ship, no basket needed; flat 5x1/2x3/16 in, new-open box, 5 available; sold floor 27.95 on Dec 12.", "deal": "$0.24 per stick · full price — everything included"}, {"id": "soap:holder-hobart", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-hobart-flat-soapstone-holder-w-refills-770087-1209714635.jpg?v=1764705602&width=120", "tier": "Mid", "name": "Hobart Flat Soapstone Holder 770087 + refills", "price": 16.54, "unit": "1 holder", "deal": "Full price — everything included, nothing added at checkout", "why": "Includes four refills. The button price is the holder delivered solo, shipping included."}, {"id": "soap:markal144", "img": "https://cdn11.bigcommerce.com/s-hrtzj7ms2h/images/stencil/320w/products/199023/250452/434-80129__91784.1796995327.jpg?c=2", "tier": "Pro", "name": "Markal Flat Soapstone 80129 — 144-pack", "price": 57.65, "unit": "for 144 sticks", "deal": "$0.40 per stick · full price — everything included", "why": "$54.39 before tax for 144 sticks — the button price is the full total, tax in, shipping free at this size."}]}, {"cat": "Paint Markers — Silver/White", "rows": [{"id": "paint:markal-silver96967", "img": "https://i.ebayimg.com/images/g/cekAAeSwUFNnrjTZ/s-l140.webp", "tier": "GRITGRADE Pick", "name": "Markal 96967 Silver Paint Marker — 12-pack", "price": 38.15, "unit": "for 12 markers", "why": "35.99 free ship; medium tip silver for dark steel, no basket needed.", "deal": "$3.18 per marker · full price — everything included"}, {"id": "paint:markal-white96820", "img": "https://i.ebayimg.com/images/g/i6oAAOSwmCFjBP8A/s-l140.jpg", "tier": "Mid", "name": "Markal Valve Action White 96820 — 12-pack", "price": 32.85, "unit": "for 12 markers", "why": "36.99 free ship; white valve-action, tip size not stated in listing.", "deal": "$2.74 per marker · full price — everything included"}, {"id": "paint:hobart-white", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-hobart-white-paint-marker-770222-1232513113.jpg?v=1797427489&width=120", "tier": "Pro", "name": "Hobart White Paint Marker 770222", "price": 18.89, "unit": "1 marker", "deal": "Full price — everything included, nothing added at checkout", "why": "One marker delivered solo — shipping is in the button price. Tip size isn’t listed."}]}, {"cat": "Magnets + Clamps", "rows": [{"id": "mag:clamp-ebay5", "img": "https://i.ebayimg.com/images/g/t-EAAeSwi69p4bw6/s-l140.webp", "tier": "Budget", "name": "Generic 11 in Locking C-Clamp Swivel Pad — 5-pack", "price": 30.77, "unit": "for 5 each", "why": "29.03 free ship for 5; swivel pads, jaw opening not stated; quality gamble vs Bremen.", "deal": "$6.15 per each · full price — everything included"}, {"id": "mag:berger35", "img": "https://www.harborfreight.com/media/catalog/product/6/3/63798_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=120&width=120&canvas=120:120", "tier": "Budget", "name": "Berger 4-3/4 in Arrow Welding Magnet 35-lb claim", "price": 19.06, "unit": "1 pickup", "why": "Bay City pickup; 45/90/135 arrow, pull claim is marketing; true-90 and spatter clean-off to test.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "mag:hobart-xl", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-hobart-magnetic-welding-holder-size-xl-770064-1257148530.jpg?v=1788564790&width=120", "tier": "GRITGRADE Pick", "name": "Hobart XL Arrow Magnetic Holder 770064", "price": 25.39, "unit": "1 each", "deal": "Full price — everything included, nothing added at checkout", "why": "One holder delivered solo — shipping is in the button price. Rated at 75 lb with 45°, 90° and 135° angles."}, {"id": "mag:bremen11", "img": "https://www.harborfreight.com/media/catalog/product/6/3/63865_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=120&width=120&canvas=120:120", "tier": "Mid", "name": "Bremen 11 in Swivel Pad Locking C-Clamp", "price": 26.48, "unit": "1 pickup", "why": "Bay City pickup, in stock; swivel pads, jaw opening not stated on product page.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "mag:stronghand-msa46hd", "img": "https://cdn.shopify.com/s/files/1/0682/1865/0911/files/MSA46-HD_1.jpg?v=1724692793&width=120", "tier": "Mid", "name": "Strong Hand MSA46-HD On/Off Magnet Square", "price": 48.75, "unit": "1 each", "deal": "Full price — everything included, nothing added at checkout", "why": "Switch it off to clean off spatter. One square delivered solo — shipping is in the button price."}, {"id": "mag:magswitch-mini", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-magswitch-mini-angle-welding-magnet-8100352-1211425875.jpg?v=1765922048&width=120", "tier": "Pro", "name": "Magswitch Mini Angle 8100352 Switchable Magnet", "price": 52.44, "unit": "1 each", "deal": "Full price — everything included, nothing added at checkout", "why": "One magnet delivered solo — the button price is the full total."}]}, {"cat": "Safety Glasses — Clear", "rows": [{"id": "glasses:benchmark", "img": "https://cdn.shopify.com/s/files/1/1592/5457/files/ANGLE_3d90d013-af0f-45ee-ac4f-c648119fa679.png?v=1738253550&width=120", "tier": "Budget Anti-Fog", "name": "Benchmark Wraparound clear anti-fog", "price": 11.9, "unit": "1 pair", "deal": "Full price — everything included, nothing added at checkout", "why": "The anti-fog coating is handy under a hood. One pair delivered solo — the flat shipping is in the button price, which is why one pair costs what it does; the glasses themselves are $1.90."}, {"id": "glasses:ztek", "img": "https://i.ebayimg.com/images/g/kuYAAOSwg3FUgdoH/s-l500.webp", "tier": "GRITGRADE Pick", "name": "Pyramex Ztek S2510ST clear anti-fog, 6-pack", "price": 12.51, "unit": "for 6 pairs", "why": "$11.80 free shipping, 1,272 sold. Verified Z87+ anti-fog at disposable money.", "deal": "$2.08 per pair · full price — everything included"}, {"id": "glasses:miller", "img": "https://cdn.shopify.com/s/files/1/0682/1865/0911/files/272187.jpg?v=1692908779&width=120", "tier": "Pro", "name": "Miller Classic 272187 clear anti-fog", "price": 17.84, "unit": "1 pair", "deal": "Full price — everything included, nothing added at checkout", "why": "One pair delivered solo — shipping is in the button price. Anti-fog lenses fit under a welding hood."}]}, {"cat": "Respirators — Under-Hood", "rows": [{"id": "resp:miller", "img": "https://cdn.shopify.com/s/files/1/0682/1865/0911/files/294962LPR-100GenIIM-LRF_52d7ed92-cb8d-4a2c-8484-65da26ee61e8.jpg?v=1736360206&width=120", "tier": "GRITGRADE Pick", "name": "Miller LPR-100 Gen II M/L 294962 kit", "price": 45.57, "unit": "1 kit", "deal": "Full price — everything included, nothing added at checkout", "why": "The kit includes a mask and two filters. One kit delivered solo — shipping is in the button price."}, {"id": "resp:7502cyber", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/products/personal-safety-3m-half-facepiece-reusable-respirator-assembly-7501-small-1205652322.jpg?v=1796105070&width=120", "tier": "Pro", "name": "3M 7502 medium, mask only", "price": 50.89, "unit": "1 mask", "deal": "Full price — everything included, nothing added at checkout", "why": "Mask only. Select medium and price the filters separately."}]}, {"cat": "P100 Filters", "rows": [{"id": "p100:2091", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/personal-safety-3m-particulate-p100-replacement-filter-2091-1205644866.jpg?v=1763463364&width=120", "tier": "GRITGRADE Pick", "name": "3M 2091 plain P100 pair", "price": 15.98, "unit": "1 pair", "why": "Free shipping, no basket needed. Cheapest genuine plain pair landed; fits 3M bayonet masks.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "p100:2097", "img": "https://i.ebayimg.com/images/g/yvQAAeSwzuNrBeSx/s-l120.webp", "tier": "Pro", "name": "3M 2097 P100 + odor relief pair", "price": 10.55, "unit": "1 pair", "why": "Free shipping. Carbon nuisance-odor layer over plain P100 — check expiry on any bulk lot.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "p100:miller", "img": "https://cdn.shopify.com/s/files/1/0682/1865/0911/files/294963P100Filters.jpg?v=1735845899&width=120", "tier": "Miller Fit", "name": "Miller 294963 plain P100 pair, Gen II only", "price": 23.31, "unit": "1 pair", "deal": "Full price — everything included, nothing added at checkout", "why": "Fits the Gen II LPR-100 only. One pair delivered solo — shipping is in the button price."}]}, {"cat": "Angle Grinders", "rows": [{"id": "grinder:he61p", "img": "https://www.harborfreight.com/media/catalog/product/cache/87bb6fe55719635edbf9f739e6fd104e/5/6/56459_W3.jpg?width=120&height=120", "tier": "Budget", "name": "Hercules HE61P corded 11A paddle, 4.5in", "price": 81.6, "unit": "1 grinder", "why": "Real 11A power, paddle switch, 3-yr warranty, walk-in replacement. In-store price; no brake.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "grinder:3670", "img": "https://assets.northerntool.com/cdn-cgi/image/fit=scale-down,width=120/products/614/images/6148233.jpg", "tier": "GRITGRADE Pick — M18 shops", "name": "Milwaukee M18 FUEL 3670-20 braking paddle, 4.5/6in, bare", "price": 179.96, "unit": "1 grinder", "why": "The shop grinder: 6in capacity, RAPIDSTOP brake, clutch, on-platform. Cheapest NEW landed Dec 18: $148 + $14.99 shipping (next new $169.77 free). Sold reality: new $150-175, used working $98-140. Authorized retail is $279 — the walk-away bare price; $279 only makes sense as a FORGE-battery bundle. Used working from $114.65 landed.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "grinder:9565cv", "img": "https://cdn.makitatools.com/apps/cms/img/956/2d467f49-1a17-4e30-a66a-ce88c41cf53e_9565cv_p_500px.png", "tier": "Pro", "name": "Makita 9565CV corded 13A variable-speed, 5in", "price": 239.56, "unit": "1 grinder", "why": "Variable 2,800-10,500 RPM + SJS clutch — the finesse tool for flap discs, wire wheels, stainless. List is $226; target $167-180, max $199. Paying 2x the DWE402 only makes sense if variable speed earns it in your hands.", "deal": "Full price — everything included, nothing added at checkout"}]}, {"cat": "Welders — Value Board", "rows": [{"id": "welder:ironman240used", "img": "https://assets.northerntool.com/cdn-cgi/image/fit=scale-down,width=120/products/994/images/99428.jpg", "tier": "Budget", "name": "Hobart IronMan 240 used", "price": 1798.75, "unit": "1 welder", "why": "$1,500 + $196.93 shipping, tested status not stated, no returns — inspect hard before money. Cheapest landed 240 anywhere Dec 18.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "welder:ironman240", "img": "https://assets.northerntool.com/cdn-cgi/image/fit=scale-down,width=120/products/994/images/99428.jpg", "tier": "GRITGRADE Pick", "name": "Hobart IronMan 240 new, 500574", "price": 2225.99, "unit": "1 welder", "why": "Cheapest new 240 — but BACKORDERED, est. ship Jan 20, 2027. Buyable now: $2,499.99 in stock (up $240 from $2,259.99). The SpoolRunner 200 spool gun bundle is $2,849 in stock = true aluminum-ready new price.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "welder:350p", "img": "https://static.gasandsupply.com/images/product/400/MIL907300.jpg", "tier": "Pro", "name": "Miller Millermatic 350P refurbished", "price": 6360.0, "unit": "1 welder", "why": "The pulsed-MIG benchmark. Cheapest definite landed Dec 18: $6,000 free shipping refurb. Sold reality Sep-Dec 2026: ~$3,650-6,400 landed single machines — auction hammers $1,900-3,250 + freight run cheaper if you accept unknown condition. New-money comparison is now the successor Millermatic 355 at $8,538 MSRP.", "deal": "Full price — everything included, nothing added at checkout"}]}, {"cat": "MIG Nozzles — Bernard Centerfire", "rows": [{"id": "nozzle:weldfore5818c", "img": "https://i.ebayimg.com/images/g/OQIAAeSwDY9q4Wnv/s-l500.webp", "tier": "Budget", "name": "NS-5818C style 5-pack, 5/8in copper 1/8 recess (DS-1/Small)", "price": 32.52, "unit": "for 5 nozzles", "why": "$30.68 with free shipping (tax in the button price). Aftermarket, China origin — cheapest live per-nozzle Dec 19. Sold reality for this class is $7.10-8.00, so this is under the market; thread fit is the gamble.", "deal": "$6.50 per nozzle · full price — everything included"}, {"id": "nozzle:cyberweld5818c", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-ns-5818c-1257004955.jpg?v=1788471070", "tier": "Pro — Genuine", "name": "Bernard NS-5818C genuine, single, 5/8in copper 1/8 recess", "price": 31.04, "unit": "1 nozzle", "deal": "Full price — everything included, nothing added at checkout", "why": "Genuine Bernard nozzle. One nozzle delivered solo — shipping is in the button price."}]}, {"cat": "MIG Diffusers — Bernard Centerfire", "rows": [{"id": "diffuser:smartweld-ds1", "img": "https://i.ebayimg.com/images/g/88YAAeSw2l9q4t26/s-l1600.webp", "tier": "GRITGRADE Pick", "name": "DS-1 diffuser 10-pack, SMALL Centerfire", "price": 42.39, "unit": "for 10 diffusers", "deal": "$4.24 per diffuser · full price — everything included", "why": "One 10-pack at $39.99 with free shipping, before tax — the button price is the full total."}, {"id": "diffuser:bakers-ds1", "img": "https://cdn.shopify.com/s/files/1/0252/1176/4789/products/BRNDS-1.jpg?v=1694104477", "tier": "Pro — Genuine", "name": "Bernard DS-1 genuine 10-pack", "price": 150.1, "unit": "for 10 diffusers", "why": "$150.12 per 10-pack (list $222.40), in stock, ships from Lincoln Park, MI — the 10-pack clears the free-shipping line, so the button price is the full total. D-1 genuine 10-pack is the same $150.12. Genuine singles run $16.20. The genuine lane costs ~4x the aftermarket pack; Genuine 10-packs have sold at $63-87 landed — the watch price.", "deal": "$15.01 per diffuser · full price — everything included"}]}, {"cat": "MIG Liners — Bernard .035-.045, 15 ft", "rows": [{"id": "liner:weldingcity44115-5pk", "img": "https://cdn.shopify.com/s/files/1/0252/1176/4789/products/l3a-15-front.jpg?v=1581705198", "tier": "Budget", "name": "44115-style liner 5-pack, .035-.045 x 15 ft, Bernard fit (aftermarket)", "price": 66.0, "unit": "for 5 liners", "why": "$65.99 for 5, free US shipping = $13.20/ea landed (singles $17.99, 2-pack $16.50/ea). Aftermarket steel liner at half the genuine distributor price; a 43115 lot-of-5 sale at $11.13/ea proves this per-unit band is real. Stock-up lane, not one-at-a-time.", "deal": "$13.20 per liner · full price — everything included"}, {"id": "liner:genuine44115-ebay", "img": "https://cdn.shopify.com/s/files/1/0252/1176/4789/products/l3a-15-front.jpg?v=1581705198", "tier": "GRITGRADE Pick", "name": "Bernard 44115 genuine liner, .035-.045 x 15 ft (= L3A-15)", "price": 28.4, "unit": "1 liner", "why": "$18.99 + $7.80 shipping, or best offer (tax in the button price) — genuine Bernard at aftermarket money, well under $37.33 + shipping and $38.25 + $5.99. Single-listing stock, so it can vanish; sold band for genuine L3A-15 is $18.00-44.24. Provisional until the shop confirms L3A vs L3B family.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "liner:ld3a15-cyberweld", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-e-z-feed-035-045-mig-gun-liner-ld3a-1268383194.jpg?v=1795044070", "tier": "Pro — Going Forward", "name": "Bernard LD3A-15 E-Z Feed liner, .035-.045 x 15 ft, genuine", "price": 50.34, "unit": "1 liner", "deal": "Full price — everything included, nothing added at checkout", "why": "One liner delivered solo — shipping is in the button price."}]}, {"cat": "MIG Insulators — Bernard Centerfire 4523R / 4423R", "rows": [{"id": "insulator:wc4523r-5pk", "img": "https://i.ebayimg.com/images/g/ePwAAOSwEKtmFYl2/s-l500.webp", "tier": "Budget — Small", "name": "4523R insulator 5-pack, SMALL / DS-1 (aftermarket)", "price": 20.0, "unit": "for 5 insulators", "why": "$19.99 for 5, free US shipping = $4.00/ea landed (2-pack $5.00/ea). US seller, exact part-number fit for the Small DS-1 diffuser. Aftermarket composite on a heat part is the gamble — if it softens or cracks, the genuine lane below is $10.25.", "deal": "$4.00 per insulator · full price — everything included"}, {"id": "insulator:wc4423r-5pk", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-insulator-cap-4423r-1257004982.jpg?v=1796141968", "tier": "Budget — Large", "name": "4423R insulator 5-pack, LARGE / D-1 (aftermarket)", "price": 20.0, "unit": "for 5 insulators", "why": "$19.99 for 5, free US shipping = $4.00/ea landed (2-pack $5.00/ea; an alternate 5-pack at $21.99, 55 sold). In stock even where a marketplace variant showed out of stock. LARGE only — will not fit a DS-1 gun.", "deal": "$4.00 per insulator · full price — everything included"}, {"id": "insulator:cyberweld4523r", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-insulator-cap-4523r-1257004979.jpg?v=1788472330", "tier": "GRITGRADE Pick — Small", "name": "Bernard 4523R genuine insulator, single, SMALL / DS-1", "price": 23.74, "unit": "1 insulator", "deal": "Full price — everything included, nothing added at checkout", "why": "One small insulator delivered solo — shipping is in the button price."}, {"id": "insulator:cyberweld4423r", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-insulator-cap-4423r-1257004982.jpg?v=1796141968", "tier": "GRITGRADE Pick — Large", "name": "Bernard 4423R genuine insulator, single, LARGE / D-1", "price": 23.74, "unit": "1 insulator", "deal": "Full price — everything included, nothing added at checkout", "why": "One large insulator delivered solo — shipping is in the button price."}]}, {"cat": "MIG Tip Cleaners / Files", "rows": [{"id": "tipclean:moderntrail-2pk", "img": "https://i.ebayimg.com/images/g/UrAAAeSwI25rBRJf/s-l500.jpg", "tier": "Budget", "name": "12-wire torch tip cleaner 2-pack, folding aluminum case", "price": 7.94, "unit": "for 2 sets", "why": "$7.49 for 2 sets, free shipping = $3.75/set before tax, US seller. 12 wires per set (not 13); listing calls it a folding cleaner in a compact aluminum case. Cheapest verified per-set price found Dec 21.", "deal": "$3.97 per set · full price — everything included"}, {"id": "tipclean:mk-13in1", "img": "https://i.ebayimg.com/thumbs/images/g/PjcAAeSwKYJqqo1r/s-l500.jpg", "tier": "GRITGRADE Pick", "name": "13-in-1 tip cleaner set, 13 wires + flat file", "price": 5.67, "unit": "1 set", "why": "$5.35 free shipping. Full 13-wire set (#6-26) with file in the blue flip-cover case shown in the seller photo; sold listings for this set class run $5.09-$8.99 landed, so this sits at the floor. Provisional: no listing anywhere states a case-retainer mechanism in words — retention is photo-only on every set checked Dec 21. Last one when checked; delivery Dec 31-Jan 7.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "tipclean:forney-reg", "img": "https://i.ebayimg.com/images/g/fVgAAOxyKsZRvMFl/s-l500.jpg", "tier": "Pro", "name": "Forney Regular tip cleaner kit", "price": 10.59, "unit": "1 set", "why": "$8.99 + $1.00 shipping = $9.99 before tax. The name-brand staple (sold singles run $12.98 landed); flip-cover case in the seller photo. Paying for the brand and the known file quality.", "deal": "Full price — everything included, nothing added at checkout"}]}, {"cat": "Contact Tips .030", "rows": [{"id": "tips030:usweld10", "img": "https://www.zoro.com/static/cms/product/large/Z_pOtxlcpEx-.JPG", "tier": "Budget", "name": "USWELD T-030 10-pack, Bernard Centerfire slip-in", "price": 16.95, "unit": "for 10 tips", "why": "$15.99 free USPS Priority shipping. Lowest outlay for a verified true .030 slip-in from the same seller as the .035/.045 picks; 16 sold.", "deal": "$1.69 per tip · full price — everything included"}, {"id": "tips030:usweld20", "img": "https://www.zoro.com/static/cms/product/large/Z_pOtxlcpEx-.JPG", "tier": "GRITGRADE Pick", "name": "USWELD T-030 20-pack, Bernard Centerfire slip-in", "price": 25.43, "unit": "for 20 tips", "why": "$23.99 free USPS Priority shipping = $1.20/tip — the cheapest verified per-tip price Dec 21, and cheaper per tip than the same seller’s 30-pack ($37.99 = $1.27/tip). Brand-blind rule: all tips wear the same, per-tip landed decides.", "deal": "$1.27 per tip · full price — everything included"}, {"id": "tips030:ioc-genuine10", "img": "https://www.zoro.com/static/cms/product/large/Z_pOtxlcpEx-.JPG", "tier": "Pro", "name": "Bernard T-030 genuine 10-pack", "price": 29.67, "unit": "for 10 tips", "why": "$27.99 free shipping, free returns — $2.80/tip before tax. Genuine Bernard, 84 sold. A genuine 20-pack at $1.39/tip exists but the listing is 972 days old with no returns — not boarded.", "deal": "$2.97 per tip · full price — everything included"}]}, {"cat": "Contact Tips .023", "rows": [{"id": "tips023:weldingcity25", "img": "https://i.ebayimg.com/images/g/WWEAAOSwMgNlAeFw/s-l500.webp", "tier": "GRITGRADE Pick", "name": "T-023 25-pack, Bernard Centerfire slip-in", "price": 33.91, "unit": "for 25 tips", "why": "$31.99 free shipping from Illinois = $1.28/tip before tax, beats the $1.75 10-pack alternative; select the 25-pack. USWELD has no real bulk .023 deal (10-pack $2.00/tip; 20/30-pack prices are placeholders). China 30-packs at $1.20/tip are slow-ship duplicates. Dec 22, provisional pending intuition.", "deal": "$1.36 per tip · full price — everything included"}, {"id": "tips023:bernard-ioc", "img": "https://cdn.shopify.com/s/files/1/0682/1865/0911/files/bernard_centerfire_tips_3.jpg?v=1724692354", "tier": "Pro", "name": "Genuine Bernard T-023 10-pack", "price": 30.21, "unit": "for 10 tips", "why": "Genuine Bernard — the button price is one 10-pack delivered solo, shipping and tax included. Genuine cluster: $21.89, $21.16 pre-ship, $27.15 in a $99+ basket; a genuine single at $5.29/tip is fine print only. Tweco 14-23/11-23 threaded tips do not fit Centerfire. Dec 22, provisional pending intuition.", "deal": "$3.02 per tip · full price — everything included"}]}, {"cat": "MIG Drive Rolls", "rows": [{"id": "rolls:profax079595", "img": "https://i.ebayimg.com/images/g/tNYAAOSwTP5j5RhA/s-l500.webp", "tier": "Budget", "name": "Profax PX079595 .035 V-groove kit — fits Miller Millermatic 210/212/251/252 class", "price": 53.3, "unit": "1 kit", "why": "Aftermarket Miller 079595-class kit, $50.28 free shipping. V-groove smooth is for solid wire. Feeder model is unconfirmed, so confirm fit before buying. Small-machine Miller/Hobart 202926 single V-knurled roll is $47.99 at one seller and $24.99 at another (222 sold). Dec 22, provisional pending intuition.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "rolls:miller190300", "img": "https://cdn.shopify.com/s/files/1/0682/1865/0911/files/079596_drive_roll_kit.jpg?v=1692908575", "tier": "GRITGRADE Pick", "name": "Miller 190300 .035/.045 V-groove 2-roll kit, no wire guide — fits Millermatic 210/212/251/252, SuitCase", "price": 86.91, "unit": "1 kit", "why": "Genuine Miller $72.99, priced here delivered solo, shipping and tax in the button price; $76.35 in a $99+ basket elsewhere. Genuine one-offs run $39-$50.68 landed. Groove rule: V-groove smooth = solid wire; V-knurled = hard-shelled flux-core; U-groove smooth = aluminum/soft wire only, never substitute. Dec 22, provisional pending intuition.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "rolls:miller079607", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/products/consumables-miller-drive-roll-kit-vk-groove-2-roll-045-1205650278.jpg?v=1763442256", "tier": "Pro", "name": "Miller 079607 .045 V-knurled 2-roll kit with guide — fits Millermatic 210/212/251/252, SuitCase", "price": 123.55, "unit": "1 kit", "why": "The .045 flux-core roll: V-knurled grips hard-shelled wire like UltraCore 71A85 .045. $123.55 landed alone (next seller $130, MSRP $135.88); genuine one-offs from $70. Miller 079596 .045 V-groove kit is $69.99. Lincoln MaxTrac fit is verified but not rowed until the feeder is confirmed: KP1696-1 .035/.045 V kit $126.38, KP1697-045C .045 knurled cored kit $145 / $146.75. Dec 22, provisional pending intuition.", "deal": "Full price — everything included, nothing added at checkout"}]}, {"cat": "ER70S-6 Wire .035 (33/11/2 lb)", "rows": [{"id": "er70s6:powerweld33", "img": "https://www.zoro.com/static/cms/product/large/Powerweld%20Inc_70S62xx2e547d.jpeg", "tier": "GRITGRADE Pick", "name": "Powerweld 70S603533 .035 x 33 lb spool", "price": 63.66, "unit": "for 33 lb", "why": "$60.06 with free shipping (clears the $50 line) — $1.82/lb before tax for the 33 lb shop spool. The floor price is $58.49 delivered = $1.77/lb (daily landed price table, verified Dec 23; 30-day range $1.75–$1.97/lb). Local name-brand route: Hobart 33 lb $79.99 with free local pickup = $2.42/lb. The 2 lb class is convenience pricing — Hobart .035 2 lb $14.99 = $7.50/lb, never the shop buy.", "deal": "$1.93 per lb · full price — everything included"}]}, {"cat": "Flux-Core Wire E71T-GS (Gasless)", "rows": [{"id": "e71tgs:findmall10", "img": "https://i.ebayimg.com/images/g/btkAAOSw8hFnENC8/s-l500.jpg", "tier": "Budget", "name": "E71T-GS .035 x 10 lb spool", "price": 27.1, "unit": "for 10 lb", "why": "$25.57 with free shipping and seller-paid returns (42 sold, live Dec 23) — $2.56/lb before tax. Same listing carries .030 and .045 variants in a $22.80-$25.57 band — and it is the ONLY buyable .045 GS spool found anywhere. E71T-GS is single-pass, DCEN, gasless: the outdoor/repair lane. Traps excluded: Lincoln NR-211-MP and Hobart Fabshield 21B are E71T-11, not GS. No 33 lb GS spool exists in US retail in shop diameters — this bucket is 10 lb + 2 lb only.", "deal": "$2.71 per lb · full price — everything included"}, {"id": "e71tgs:yeswelder10", "img": "https://cdn.shopify.com/s/files/1/0024/3249/9821/files/035fluxcoreweldingwire__E71T-GS_0.9mm_10LB_cdc45d52-152e-4608-a4af-79d3c6167256.jpg?v=1685601080&width=600&format=webp", "tier": "GRITGRADE Pick", "name": "YESWELDER E71T-GS .035 x 10 lb, ABS spool", "price": 41.02, "unit": "for 10 lb", "why": "$38.69 before tax = $3.87/lb (three independent price trackers agreed Dec 15-19; maker-direct is $48 and needs $150+ for free shipping, so this is the buy route). The proven mid-band: strong ABS spool — spool integrity is the lesson from the ER70S-6 hunt — and the biggest real-world user base in the class. 2 lb convenience spools run $13.98-$14.98 on the same brand. VEVOR 10 lb is cheaper ($31.90-$32.90) but its spool quality is the known risk.", "deal": "$4.10 per lb · full price — everything included"}]}, {"cat": "Aluminum MIG Wire ER4043 / ER5356", "rows": [{"id": "alumig:htp5356-1lb", "img": "https://usaweldeb.com/uploads/sites/3949/import-1788934723317-568807018.jpg", "tier": "Budget", "name": "HTP America ER5356 .035 x 1 lb spool-gun spool", "price": 15.43, "unit": "1 lb", "why": "$14.56 with free standard US shipping stated on the product page — $14.56/lb before tax; the button price is the full total for the 1 lb spool-gun class — the cheapest verified-landed spool-gun spool in either alloy. ER5356 is the stronger, stiffer alloy (5xxx/marine, anodize color match) and feeds more reliably than soft 4043. Precision layer wound, 5/8 in hub, .030 and .045 on the same page. Cheaper stickers exist — PGN direct lists ER4043 .035 1 lb at $11.15 and Forney at $12.99 — but neither shows shipping, so neither is a verified landed price yet.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "alumig:htp4043-1lb", "img": "https://usaweldeb.com/uploads/sites/3949/import-1788934722810-806434620.jpg", "tier": "GRITGRADE Pick", "name": "HTP America ER4043 .035 x 1 lb spool-gun spool", "price": 16.78, "unit": "1 lb", "why": "$15.83 with free standard US shipping stated on the product page — $15.83/lb before tax; the button price is the full total, 1 lb class. ER4043 is the general-purpose alloy — fluid puddle, crack-resistant on 6xxx and cast aluminum — and the spool-gun class is how most shops actually run it. Precision layer wound matters doubly on soft 4043: random-wound aluminum bird-nests. Same page offers .030 and .045. Stocking both alloys? The 5356 sibling spool on this board is $15.43 all-in. Bulk-spool math, for the two setups that can actually feed it: soft aluminum birdnests in a regular steel liner, so a 16 lb feeder spool only runs right behind a push-pull gun — the production standard — or through a short push gun, around 10 ft, with a Teflon or nylon liner, U-groove drive rolls, and the cable kept straight. Shops set up that way get ER4043 at $9.18/lb landed ($146.93 the spool; the ER5356 spool is $183.37, $11.46/lb). On a standard liner it is not an option at any price — that work belongs on the 1 lb spool-gun rows.", "deal": "Full price — everything included, nothing added at checkout"}, {"id": "alumig:lincoln4043-1lb", "img": "https://cdn.shopify.com/s/files/1/0608/3864/1891/files/filler-metals-lincoln-superglaze-4043-aluminum-mig-welding-wire-1-lb-spool-1205646640.jpg?v=1763543644", "tier": "Pro", "name": "Lincoln SuperGlaze ER4043 .035 x 1 lb spool", "price": 23.94, "unit": "1 spool", "why": "The name-brand spool-gun spool: a proprietary smooth surface finish that feeds soft aluminum without shaving or snagging, wound consistent spool to spool, factory sealed. $10.45 a spool when the order crosses into free freight; a lone spool carries the full flat freight — $23.94 all-in, and that solo total is the button price. The ER5356 twin runs the same play — $10.90 a spool in a free-freight basket, $24.39 landed solo.", "deal": "Full price — everything included, nothing added at checkout"}]}, {"cat": "Stainless MIG Wire ER308L .035", "rows": [{"id": "ss308:findmall10", "img": "https://i.ebayimg.com/images/g/lZQAAeSwS0RqoQe7/s-l1200.webp", "tier": "Budget", "name": "ER308L .035 x 10 lb spool", "price": 45.59, "unit": "for 10 lb", "why": "$43.01 with free shipping and seller-paid returns (120 sold, verified live Dec 23) = $4.30/lb before tax — the floor for .035 ER308L on a 10 lb spool, under half the name-brand band. The same spool tracks $42.99 delivered in the Dec 23 verified price tables. Stocking up: a sister listing drops to $40.83/spool at 4 or more ($4.08/lb), free returns. AWS A5.9 ER308L stated on the listing; the gamble is import cast/helix consistency, not the classification.", "deal": "$4.56 per lb · full price — everything included"}, {"id": "ss308:bluedemon10", "img": "https://bakersgas.com/cdn/shop/products/ER308L-035-10.jpg?v=1674574513&width=120", "tier": "Pro", "name": "Blue Demon ER308L-035-10 .035 x 10 lb", "price": 99.8, "unit": "for 10 lb", "why": "$99.78 on sale (list $119.65, in stock, verified on the product page Dec 23) = $9.98/lb. The established US stainless brand, AWS A5.9 — the consistency buy for customer-facing stainless work. The 10-pack clears the free-shipping line, so the button price is the full solo total. Class rules that shaped this bucket: ER308LSi is a DIFFERENT classification (higher silicon) — Lincoln Blue Max prices are LSi and were excluded, never compared. Stainless MIG does not run on the 75/25 bottle — it wants tri-mix or 98/2 Ar/CO2; follow the spool label (PGN's page lists other gases — the label wins). Westward 41R262 (a house brand) shows $69.99 delivered = $7.00/lb in Dec 23 verified tables via marketplace storefronts — cheapest name-brand route if you catch the listing, but no stable listing page could be pinned, so it does not board; One direct channel wants $131.99 for that same spool, don't. Small-spool note: Blue Demon 2 lb is $18.04 — the one fair convenience spool; most 2 lb runs ~$14/lb.", "deal": "$9.98 per lb · full price — everything included"}]}, {"cat": "Wire Guide Tubes (Feeder Inlet Guides)", "rows": [{"id": "guides:kp2531-1", "img": "https://shop.arcsolinc.com/cdn/shop/products/KP2531-1_800x.png?v=1742561097", "tier": "Budget", "name": "Lincoln KP2531-1 inner wire guide .025-.035", "price": 20.0, "unit": "1 guide", "why": "$20.00 (reg. $21.04) with free contiguous-US shipping stated on the product page = $20.00 landed. Genuine Lincoln inner wire guide for .025-.035 steel wire — the .035 class — fitting Power MIG 140C / 180C / 180 Dual / 210 MP / 211i. Another supplier has the same guide at $21.95 in stock if this one sells out; marketplace listings want $45.99+ for this part — do not buy it there. Cheapest genuine guide on the board, but it only fits if your feeder is a Lincoln.", "deal": "Full price — everything included, nothing added at checkout"}]}, {"cat": "MIG Wire Spool Adapters", "rows": [{"id": "spoolad:kh720", "img": "https://i.ebayimg.com/thumbs/images/g/AJoAAeSwZGhrLKTf/s-l500.jpg", "tier": "Budget", "name": "Lincoln KH720 spindle adapter — 8 in spools on small Lincoln feeders", "price": 7.07, "unit": "1 adapter", "why": "$6.67 with free shipping (live Dec 24, 2026; 4.8 stars, 39 ratings on the part) = $6.67 before tax. Genuine Lincoln molded-plastic spindle adapter: lets a small Lincoln feeder built for 4 in (2 lb) spools run 8 in (10 to 12.5 lb) spools — Weld-Pak, Easy-MIG and Power MIG 140/180 class. The same part on a returns-safe listing is $9.10 with free shipping and free returns if this offer moves. Lincoln only: this adapter does not fit Miller or Hobart hubs, and the feeder model is the open intuition item, so this verdict stays provisional until it lands.", "deal": "Full price — everything included, nothing added at checkout"}]}, {"cat": "MIG Welding Guns", "rows": [{"id": "gun:usweld-q30", "img": "https://i.ebayimg.com/images/g/HvMAAOSwTsNhtiSK/s-l500.jpg", "tier": "GRITGRADE Pick", "name": "USWELDWIRE Q30 MIG gun — Bernard BTB replacement, 300A, 15 ft, Miller connector", "price": 211.99, "unit": "1 gun", "deal": "Full price — everything included, nothing added at checkout", "why": "$199.99 with free shipping = $211.99 full price. This is the aftermarket clone of the genuine Bernard BTB — same 300 amp class, 15 ft cable, Miller rear connector — at roughly a quarter of the genuine gun's price. The maker states it outright: contact tip, nozzle and all parts fit original Bernard Centerfire parts, so it eats the same T-series tips, nozzles and DS-1 diffusers already on this board, and it comes ready for .035–.045 wire. And it is shop-tested, first hand: “The quality of that gun I can tell you first hand is good — you wouldn't even know the difference.”"}, {"id": "gun:bernard-q3015h", "img": "https://product-image.ebates.com/item-gsp/fb0febbd6899990d8a2dc6c168cab6d9.jpeg", "tier": "Pro", "name": "Bernard BTB Q3015AE8HMC MIG gun — 300A, 15 ft, Miller backend, Centerfire", "price": 819.37, "unit": "1 gun", "deal": "Full price — everything included, nothing added at checkout", "why": "$772.99 with free shipping = $819.37 full price. The genuine article: Bernard BTB, 300 amp, 15 ft, Miller rear, Centerfire front end, through an authorized channel with a return path. One honest catch: this variant ships with a .052 in liner — running .035/.045 wire means a liner swap, and liners are already boarded here. The exact-spec Q3015AB8VMC, .035/.045 as shipped, lists at $853.13 — so this channel already beats list."}]}, {"cat": "Wire Lube Pads", "rows": [{"id": "lubepads:generic36", "img": "https://i.ebayimg.com/images/g/VAgAAeSwDCZrDGbo/s-l1600.webp", "tier": "Budget", "name": "Generic red felt wire cleaner pads — 36-pack", "price": 37.49, "unit": "for 36 pads", "deal": "$1.04 per pad · full price — everything included", "why": "$35.37 with free shipping = $37.49 full price, $1.04 a pad. Plain red cleaner felt only — no lube treatment is stated, so these are boarded for the cleaning job: wiping rust, dirt and drawing compound off the wire before it reaches the liner. Where they earn their keep is hardfacing — rough wire drags dirt down the liner, and a cleaner pad scrubs every foot as it feeds. Most shops will not reach for these daily; that is the honest shape of this bucket. One 36-pack covers a lot of spool changes."}, {"id": "lubepads:weldaid007061", "img": "https://i5.walmartimages.com/seo/Weld-Aid-Lube-Matic-Kleener-Pad-6-Pk-Red-1-PK-388-007061_03b9e3ff-8054-4a1f-b043-9742c3256959.73a90a7b5adfbd28fd3e3d85d6f19f08.jpeg", "tier": "GRITGRADE Pick", "name": "Weld-Aid 007061 RED Kleener pads — 6-pack, plain cleaner, clips included", "price": 17.16, "unit": "for 6 pads", "deal": "$2.86 per pad · full price — everything included", "why": "$16.19 with free shipping = $17.16 full price, $2.86 a pad. The genuine plain cleaner pad: untreated red felt, clips included, maker-rated for ALL wire including aluminum. It does a different job than lubrication — continuous cleaning on every foot of wire, which is the half a spool spray never did. On hardfacing wire that comes off the spool rough and dirty, this is cheap insurance for the liner."}, {"id": "lubepads:weldaid007060", "img": "https://i5.walmartimages.com/seo/Weld-Aid-007060-Wire-Lube-Pads-6-pack_d41c5842-569f-466d-94f1-16325976d0ec_1.2fd9eb5946dfa8f2eafca7297227d956.jpeg", "tier": "Pro", "name": "Weld-Aid 007060 BLACK lube pads — 6-pack, pre-lubricated, clips included", "price": 19.12, "unit": "for 6 pads", "deal": "$3.19 per pad · full price — everything included", "why": "$18.04 with free shipping = $19.12 full price, $3.19 a pad. The pre-lubricated pad — and the one this bucket really exists for. The shop's own framing: “We don't really use lube pads — they can come in handy for hard facing.” Hardfacing wire is rough, high-drag wire; a lube pad on the feed cuts friction through long liners where dry wire wants to stutter. Black felt pre-treated with lube (mineral-oil base; the impregnant is a silicone family — test before paint-critical work), STEEL wire only, never aluminum. Honest alternative: the shop already sprays the spool with anti-spatter as wire lube for pennies — a lube pad earns this price on poor-cast or rusty wire and long liners, where maker guidance says lube pads belong. Fine print: a cheaper branded lube pack exists at $15.89 full price (Cantesco Lube-6, 6-pack) if brand does not matter here."}]}];;(function(){
+const byId=id=>document.getElementById(id),host=byId('buckets'),input=byId('catalogSearch');
+let buys={};try{buys=JSON.parse(localStorage.getItem('wtBuys'))||{}}catch{}
+const groups={Gloves:/gloves/i,Welders:/^welders/i,Grinding:/discs|grinders|wire wheels|cup brushes/i,Safety:/boots|glasses|respirators|filters/i,MIG:/mig|contact tips|flux-core|spatter/i,TIG:/^tig/i,Plasma:/plasma/i,'Shop tools':/chalk|markers|magnets/i};
+let group='All';
+function el(tag,cls,text){const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;return e}
+const catalog=BOARD.flatMap(({cat,rows})=>rows.slice().sort((a,b)=>(buys[b.id]?.n||0)-(buys[a.id]?.n||0)).map((r,i)=>({cat,r,i})));
+function render(){
+ const words=input.value.trim().toLowerCase().replace(/\bgl(?:u|o)v(?:e)?s?\b/g,'glove').split(/\s+/);
+ const visible=catalog.filter(({cat,r})=>{
+  if(group==='Coupons'){
+   if(!currentOffer(r.quote?.coupon||r.offer)||(r.quote?.coupon&&!orderCost(r.quote)))return false;
+  }else if(groups[group]&&!groups[group].test(cat))return false;
+  const hay=[cat,r.name,r.tier,r.why,r.deal,r.offer?.code,r.quote?.coupon?.code].join(' ').toLowerCase();
+  return words.every(w=>hay.includes(w));
+ });
+ host.replaceChildren();
+ let prevCat=null;
+ byId('title').textContent=group==='All'?(words[0]?'Search results':'All products'):group;
+ byId('matches').textContent=visible.length+(visible.length===1?' item':' items');
+ byId('empty').hidden=visible.length>0;
+ var rp=byId('researchPanel');
+ if(rp){
+  rp.hidden=visible.length>0;
+  if(visible.length===0){
+   var term=input.value.trim()||group;
+   var rbody='Search term: '+term+'\n\nI searched the board for this and it isn\'t there yet. Please research it like a list item.\n\nSize / spec: \nQuantity: \nWhat I pay now: ';
+   byId('researchBtn').href='mailto:gritgrade.co@gmail.com?subject='+encodeURIComponent('Research request \u2014 '+term)+'&body='+encodeURIComponent(rbody);
+  }
+ }
+ document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)));
+ visible.forEach(({cat,r,i})=>{
+   if(cat!==prevCat){prevCat=cat;const head=el('div','bucketHead');head.id='ggb-'+cat.toLowerCase().replace(/[^a-z0-9]+/g,'-');head.dataset.cat=cat;head.append(el('span','rackLabel',cat),el('div','bead'));host.append(head);}
+   const q=r.quote,cost=orderCost(q),amount=cost?Math.round(cost.perUnit)/100:r.price;
+   const tile=el('article','row'),photo=el('div','photo'),row=el('div','body'),buy=el('button','buy','Request this item');buy.type='button';buy.onclick=()=>{if(window.ggRequest)window.ggRequest(r.name+' ('+r.tier+') — $'+amount.toFixed(2)+' '+r.unit)};
+
+   const buyNow=el('button','buyNow','Buy \u2014 $'+amount.toFixed(2));buyNow.type='button';buy.classList.add('reqBtn');
+   const sizeOpts=(window.ITEM_SIZES||{})[r.id]||null;let sizeSel=null;
+   if(sizeOpts){sizeSel=el('select','sizeSel');sizeSel.setAttribute('aria-label','Size');sizeOpts.forEach(function(s){const o=document.createElement('option');o.value=s;o.textContent='Size: '+s;sizeSel.appendChild(o);});}
+   buyNow.onclick=()=>{
+     const link=((window.PAYMENT_LINKS||{}).items||{})[r.id];
+     const size=sizeSel?sizeSel.value:'';
+     if(link&&/^https:\/\//.test(link)&&window.ggIsMember&&window.ggIsMember()){window.location.href=link;return;}
+     if(link&&/^https:\/\//.test(link)&&window.ggJoinGate){window.ggJoinGate(r.name+' ('+r.tier+') \u2014 $'+amount.toFixed(2)+' '+r.unit+(size?' \u2014 Size: '+size:''));}
+     else if(window.ggRequest){window.ggRequest(r.name+' ('+r.tier+') \u2014 $'+amount.toFixed(2)+' '+r.unit+(size?' \u2014 Size: '+size:''));}
+   };
+   const img=new Image(48,48);img.loading='lazy';img.decoding='async';img.alt=r.name;
+   img.onerror=()=>photo.replaceChildren(el('span','',cat));photo.append(img);img.src=r.img;
+   const price=el('div','price2','$'+amount.toFixed(2));price.append(el('small','',' '+r.unit));
+   const why=el('p','fineprint',r.why);why.style.display='none';
+   const infoBtn=el('button','infoBtn','Why this one');infoBtn.type='button';infoBtn.onclick=()=>{const open=why.style.display!=='none';why.style.display=open?'none':'';infoBtn.textContent=open?'Why this one':'Hide'};
+   row.append(el('div','tier',r.tier),el('h3','name',r.name),price);
+   const condition=q?q.condition:r.deal;
+   if(condition)row.append(el('div','condition',condition));
+   const offer=q?.coupon||r.offer;
+   if(currentOffer(offer)&&(!q?.coupon||cost)){
+    const box=document.createElement('div'),copy=document.createElement('button'),link=document.createElement('span');
+    box.className='offer';
+    const tested=!!(cost&&q.coupon);
+    link.textContent=(tested?'Cart tested · saved $'+((offer.before-cost.total)/100).toFixed(2):'Seller listed · untested')+' · '+offer.checked.slice(0,10);
+    copy.type='button';
+    copy.textContent='Copy '+offer.code;
+    copy.onclick=async()=>{
+     if(!currentOffer(offer)||(q?.coupon&&!orderCost(q))){box.remove();return}
+     try{await navigator.clipboard.writeText(offer.code);copy.textContent='Copied '+offer.code}
+     catch{copy.replaceWith(document.createTextNode('Hold to copy: '+offer.code))}
+    };
+    box.append(offer.terms,copy,link);
+    row.append(box);
+   }
+   if(cost){
+    var info=document.createElement('details');
+    info.className='why';
+    var title=document.createElement('summary');
+    function usd(c){return '$'+(c/100).toFixed(2)}
+    title.textContent=usd(cost.total)+' for '+q.units+' · '+q.mode+' · '+q.zip;
+    info.append(title,document.createTextNode('Items '+usd(q.item)+' − discounts '+usd(q.discount)+' + shipping '+usd(q.shipping)+' + fees '+usd(q.fees)+' + '+(cost.estimated?'estimated ':'')+'tax '+usd(cost.tax)+' · '+q.date));
+    row.appendChild(info);
+   }
+   if(buys[r.id]?.n)row.append(el('small','',buys[r.id].n+' purchases'));
+   const addBtn=el('button','addCart','Add to cart');addBtn.type='button';addBtn.onclick=()=>{if(window.ggAddToCart)window.ggAddToCart(r.id,sizeSel?sizeSel.value:'');};
+   if(sizeSel)row.append(infoBtn,why,sizeSel,buyNow,addBtn,buy);else row.append(infoBtn,why,buyNow,addBtn,buy);tile.append(photo,row);host.append(tile);
+ });
+}
+byId('menu').onclick=()=>{const m=byId('more');m.hidden=!m.hidden;byId('menu').setAttribute('aria-expanded',String(!m.hidden))};
+document.querySelectorAll('[data-group]').forEach(btn=>btn.onclick=()=>{
+ group=btn.dataset.group;input.value='';byId('more').hidden=true;byId('menu').setAttribute('aria-expanded','false');render();
+});
+input.oninput=()=>{group='All';render()};
+document.querySelector('form').onsubmit=e=>{e.preventDefault();input.blur();render();byId('catalog').scrollIntoView()};
+const query=new URLSearchParams(location.search);
+input.value=query.get('q')||'';
+if(query.get('view')==='coupons')group='Coupons';
+render();
+})();
+</script>
+<script>
+(function(){
+var KEY='wtRequests';
+var reqs=JSON.parse(localStorage.getItem(KEY)||'[]');
+var list=document.getElementById('reqList'),msg=document.getElementById('reqMsg');
+function render(){
+ if(!list)return;
+ list.innerHTML='';
+ reqs.forEach(function(r){
+  var li=document.createElement('li');
+  li.textContent='';
+  list.appendChild(li);
+ });
+}
+document.getElementById('reqBtn').addEventListener('click',function(){
+ var p=document.getElementById('reqProduct').value.trim();
+ var u=document.getElementById('reqUse').value.trim();
+ if(!p){msg.textContent='Name the product first.';return;}
+ reqs.push({product:p,use:u,at:new Date().toISOString()});
+ localStorage.setItem(KEY,JSON.stringify(reqs));
+ document.getElementById('reqProduct').value='';
+ document.getElementById('reqUse').value='';
+ msg.textContent='Saved on this device.';
+ render();
+});
+render();
+})();
+</script>
+
+<script>
+(function(){
+ var SAVE=['ordShop','ordName','ordEmail','ordPhone','ordStreet','ordCity','ordState','ordZip'],KEY='ggOrderProfile';
+ function v(id){var e=document.getElementById(id);return e?e.value.trim():''}
+ try{var saved=JSON.parse(localStorage.getItem(KEY)||'{}');SAVE.forEach(function(id){var e=document.getElementById(id);if(e&&saved[id])e.value=saved[id]})}catch(err){}
+ window.ggRequest=function(text){
+  var item=document.getElementById('ordItem');if(item)item.value=text;
+  var qty=document.getElementById('ordQty');if(qty&&!qty.value)qty.value='1';
+  var sec=document.getElementById('order');if(sec)sec.scrollIntoView({behavior:'smooth'});
+ };
+ var btn=document.getElementById('ordSend');
+ if(btn)btn.addEventListener('click',function(){
+  var profile={};SAVE.forEach(function(id){profile[id]=v(id)});
+  try{localStorage.setItem(KEY,JSON.stringify(profile))}catch(err){}
+  var lines=['Shop: '+v('ordShop'),'Name: '+v('ordName'),'Email: '+v('ordEmail'),'Phone: '+v('ordPhone'),
+   'Ship to: '+v('ordStreet')+', '+v('ordCity')+', '+v('ordState')+' '+v('ordZip'),'',
+   'Item requested: '+v('ordItem'),'Quantity: '+v('ordQty'),'Notes: '+v('ordNotes')];
+  var subject='GRITGRADE request — '+(v('ordShop')||'new shop');
+  window.location.href='mailto:gritgrade.co@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+ });
+})();
+</script>
+<div id="cartDrawer" aria-hidden="true"><div id="cartShade"></div><div id="cartPanel"><button id="cartClose" type="button" style="float:right;background:none;border:1px solid var(--line);border-radius:7px;color:var(--gold);padding:7px 12px;cursor:pointer;font-weight:700">Close</button><h2 style="color:var(--gold);margin-top:0">Your bin</h2><div id="cartLines"></div><div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;margin-top:14px"><span>Total</span><span id="cartTotal">$0.00</span></div><p style="color:var(--muted);font-size:12px">The total is the total — every price in the cart is a full tallied price, shipping and tax already in. Nothing gets added later.</p><button id="cartCheckout" type="button">Check out — one combined payment link</button><div id="cartOrderPanel" hidden></div><p style="color:var(--muted);font-size:12px">Checking out sends one order for the whole cart. We email you a single payment link for the cart total right after the order comes in.</p></div></div>
+<script>
+/* GRITGRADE cart (Dec 25, 2026): per-device cart in localStorage.
+   Lines carry the size chosen on the card. Totals are sums of the
+   board's full tallied prices - the cart total is what the member
+   pays, nothing added later. Checkout is ONE combined order sent
+   through the same email plumbing as the order form; the back
+   office answers with a single Stripe payment link for the total.
+   Members check out directly; non-members route through the join
+   gate first, and the cart survives the trip. */
+(function(){
+ var KEY='ggCart';
+ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+ function save(c){try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
+ function catalog(){var m={};(window.BOARD||[]).forEach(function(b){b.rows.forEach(function(r){m[r.id]=r})});return m}
+ function money(n){return '$'+n.toFixed(2)}
+ function count(c){return c.reduce(function(a,l){return a+l.qty},0)}
+ function total(c,cat){return c.reduce(function(a,l){var r=cat[l.id];return r?a+r.price*l.qty:a},0)}
+ function refresh(){
+  var c=load(),cat=catalog();
+  var cc=document.getElementById('cartCount');if(cc)cc.textContent=count(c);
+  var host=document.getElementById('cartLines');if(!host)return;
+  host.innerHTML='';
+  if(!c.length){host.innerHTML='<div style="text-align:center;padding:20px 0 8px;color:var(--muted)"><svg width="46" height="42" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M4 3l1.6 15a2 2 0 0 0 2 1.8h8.8a2 2 0 0 0 2-1.8L20 3"/><path d="M8.6 8v8M12 8v8M15.4 8v8"/></svg><p style="font-size:12px;margin:9px 0 0">Your bin is empty.</p></div>';}
+  c.forEach(function(l,idx){
+   var r=cat[l.id];if(!r)return;
+   var d=document.createElement('div');d.className='cartLine';
+   var nm=document.createElement('div');nm.className='nm';nm.textContent=r.name+(l.size?' \u2014 Size: '+l.size:'');
+   var meta=document.createElement('div');meta.style.cssText='color:var(--muted);font-size:12px';meta.textContent=money(r.price)+' each \u00b7 line total '+money(r.price*l.qty);
+   var ctl=document.createElement('div');ctl.style.marginTop='6px';
+   var minus=document.createElement('button');minus.className='qtyBtn';minus.type='button';minus.textContent='\u2212';
+   minus.onclick=function(){var c2=load();c2[idx].qty--;if(c2[idx].qty<1)c2.splice(idx,1);save(c2);refresh();};
+   var q=document.createElement('span');q.textContent=' '+l.qty+' ';q.style.padding='0 6px';
+   var plus=document.createElement('button');plus.className='qtyBtn';plus.type='button';plus.textContent='+';
+   plus.onclick=function(){var c2=load();c2[idx].qty++;save(c2);refresh();};
+   var rm=document.createElement('button');rm.type='button';rm.textContent='Remove';rm.style.cssText='margin-left:10px;color:var(--gold);background:none;border:0;cursor:pointer;font-weight:700';
+   rm.onclick=function(){var c2=load();c2.splice(idx,1);save(c2);refresh();};
+   ctl.append(minus,q,plus,rm);d.append(nm,meta,ctl);host.appendChild(d);
+  });
+  var t=document.getElementById('cartTotal');if(t)t.textContent=money(total(c,cat));
+ }
+ window.ggAddToCart=function(id,size){
+  var c=load(),ex=null;
+  c.forEach(function(l){if(l.id===id&&(l.size||'')===(size||''))ex=l});
+  if(ex)ex.qty++;else c.push({id:id,size:size||'',qty:1});
+  save(c);refresh();openCart();
+ };
+ function openCart(){var d=document.getElementById('cartDrawer');if(d){d.classList.add('open');d.setAttribute('aria-hidden','false');refresh();}}
+ function closeCart(){var d=document.getElementById('cartDrawer');if(d){d.classList.remove('open');d.setAttribute('aria-hidden','true');}}
+ var cb=document.getElementById('cartBtn');if(cb)cb.addEventListener('click',openCart);
+ var cl=document.getElementById('cartClose');if(cl)cl.addEventListener('click',closeCart);
+ var sh=document.getElementById('cartShade');if(sh)sh.addEventListener('click',closeCart);
+ var co=document.getElementById('cartCheckout');
+ if(co)co.addEventListener('click',function(){
+  var c=load(),cat=catalog();if(!c.length)return;
+  var t=total(c,cat);
+  if(!(window.ggIsMember&&window.ggIsMember())){
+   closeCart();
+   if(window.ggJoinGate)window.ggJoinGate('your cart \u2014 '+count(c)+' item(s), '+money(t)+'. Join first \u2014 members check out the whole cart on one combined payment link, and your cart stays saved on this device.');
+   return;
+  }
+  var prof={};try{prof=JSON.parse(localStorage.getItem('ggOrderProfile')||'{}')}catch(e){}
+  function pv(k){return prof[k]||''}
+  var lines=['Shop: '+pv('ordShop'),'Name: '+pv('ordName'),'Email: '+pv('ordEmail'),'Phone: '+pv('ordPhone'),
+   'Ship to: '+pv('ordStreet')+', '+pv('ordCity')+', '+pv('ordState')+' '+pv('ordZip'),'',
+   'CART ORDER \u2014 please send one combined payment link for this total:',''];
+  c.forEach(function(l){var r=cat[l.id];if(!r)return;lines.push('- '+r.name+(l.size?' \u2014 Size: '+l.size:'')+' x '+l.qty+' \u2014 '+money(r.price*l.qty)+' ('+money(r.price)+' each)');});
+  lines.push('','Cart total: '+money(t));
+  var subject='GRITGRADE cart order \u2014 '+(pv('ordShop')||'member');
+  var body=lines.join('\n');
+  var orderText='Subject: '+subject+'\n\n'+body;
+  var panel=document.getElementById('cartOrderPanel');
+  if(!panel)return;
+  panel.innerHTML='';
+  var h=document.createElement('h3');h.textContent='Your order is ready to send';panel.appendChild(h);
+  var a=document.createElement('a');a.className='mailBtn';a.textContent='Open in your email app';
+  a.href='mailto:gritgrade.co@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  panel.appendChild(a);
+  var cp=document.createElement('button');cp.className='copyBtn';cp.type='button';cp.textContent='Copy order';
+  cp.addEventListener('click',function(){
+   function done(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy order'},1600)}
+   function fallback(){var ta=document.createElement('textarea');ta.value=orderText;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(orderText).then(done,fallback)}else{fallback()}
+  });
+  panel.appendChild(cp);
+  var note=document.createElement('p');note.style.cssText='color:var(--muted);font-size:12px';note.textContent='No email app? Copy the order and paste it into any email to gritgrade.co@gmail.com.';panel.appendChild(note);
+  var pre=document.createElement('pre');pre.textContent=orderText;panel.appendChild(pre);
+  panel.hidden=false;
+  if(panel.scrollIntoView)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+ refresh();
+})();
+</script>
+<div id="binBar" role="button" aria-label="View your bin"><svg width="21" height="19" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M4 3l1.6 15a2 2 0 0 0 2 1.8h8.8a2 2 0 0 0 2-1.8L20 3"/><path d="M8.6 8v8M12 8v8M15.4 8v8"/></svg><span id="binBarCount">0 items</span><span class="binGo">View bin</span><span class="binTotal" id="binBarTotal">$0.00</span></div>
+<script>
+/* publish16 theme/feel pass: sticky bin bar, bucket chips, arc-strike
+   sparks. Purely presentational. The bin bar mirrors the cart's own
+   rendered count (#cartCount) and total (#cartTotal), so it always
+   matches the cart math; tapping it clicks the real cart button.
+   Chips are rebuilt from the .bucketHead anchors the board renderer
+   inserts, so they follow search/group filters automatically. */
+(function(){
+ var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+ /* --- sticky bin bar --- */
+ var bar=document.getElementById('binBar'),bCount=document.getElementById('binBarCount'),bTotal=document.getElementById('binBarTotal'),lastN=0;
+ function syncBin(){
+  var cc=document.getElementById('cartCount'),ct=document.getElementById('cartTotal');
+  if(!cc||!ct||!bar)return;
+  var n=parseInt(cc.textContent,10)||0;
+  bCount.textContent=n+(n===1?' item':' items');
+  bTotal.textContent=ct.textContent;
+  var show=n>0;
+  bar.classList.toggle('show',show);
+  document.body.classList.toggle('hasBin',show);
+  if(n>lastN&&show&&!reduce){bCount.classList.remove('binBump');void bCount.offsetWidth;bCount.classList.add('binBump');}
+  lastN=n;
+ }
+ if(bar){
+  bar.addEventListener('click',function(){var cb=document.getElementById('cartBtn');if(cb)cb.click();});
+  var mo=new MutationObserver(syncBin);
+  ['cartCount','cartTotal'].forEach(function(id){var e=document.getElementById(id);if(e)mo.observe(e,{childList:true,characterData:true,subtree:true});});
+  syncBin();
+ }
+ /* --- bucket chips --- */
+ var chipBar=document.getElementById('chipBar'),host=document.getElementById('buckets'),io=null,sig='';
+ function setActive(cat){
+  if(!chipBar)return;
+  Array.prototype.forEach.call(chipBar.children,function(ch){
+   var on=ch.dataset.cat===cat;
+   ch.classList.toggle('on',on);
+   if(on&&ch.scrollIntoView)ch.scrollIntoView({block:'nearest',inline:'nearest'});
+  });
+ }
+ function rebuildChips(){
+  if(!chipBar||!host)return;
+  var heads=host.querySelectorAll('.bucketHead');
+  var cats=Array.prototype.map.call(heads,function(h){return h.dataset.cat;});
+  var s=cats.join('|');
+  if(s===sig)return;
+  sig=s;
+  chipBar.innerHTML='';
+  if(io){io.disconnect();io=null;}
+  if(!cats.length){chipBar.hidden=true;return;}
+  chipBar.hidden=false;
+  if('IntersectionObserver' in window){
+   io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setActive(en.target.dataset.cat);});},{rootMargin:'-72px 0px -62% 0px',threshold:0});
+  }
+  Array.prototype.forEach.call(heads,function(h){
+   var b=document.createElement('button');
+   b.type='button';b.className='chip';b.dataset.cat=h.dataset.cat;b.textContent=h.dataset.cat;
+   b.addEventListener('click',function(){h.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setActive(h.dataset.cat);});
+   chipBar.appendChild(b);
+   if(io)io.observe(h);
+  });
+ }
+ if(chipBar&&host){
+  var queued=false;
+  new MutationObserver(function(){
+   if(queued)return;queued=true;
+   requestAnimationFrame(function(){queued=false;rebuildChips();});
+  }).observe(host,{childList:true});
+  rebuildChips();
+ }
+ /* --- arc-strike sparks on Buy / Add taps --- */
+ document.addEventListener('click',function(e){
+  if(reduce)return;
+  var t=e.target;
+  if(!t||!t.closest)return;
+  var b=t.closest('.buyNow,.addCart');
+  if(!b)return;
+  var r=b.getBoundingClientRect();
+  if(!r.width)return;
+  var cx=r.left+r.width/2,cy=r.top+r.height/2,fs=Math.max(r.width,56);
+  var f=document.createElement('span');
+  f.className='gg-flash';
+  f.style.cssText='left:'+(cx-fs/2)+'px;top:'+(cy-fs/2)+'px;width:'+fs+'px;height:'+fs+'px';
+  document.body.appendChild(f);
+  setTimeout(function(){f.remove();},280);
+  for(var i=0;i<10;i++){
+   var s=document.createElement('span');
+   s.className='gg-spark';
+   var a=Math.random()*6.283,d=24+Math.random()*40;
+   s.style.left=(cx-2)+'px';
+   s.style.top=(cy-2)+'px';
+   s.style.setProperty('--dx',(Math.cos(a)*d).toFixed(1)+'px');
+   s.style.setProperty('--dy',(Math.sin(a)*d-10).toFixed(1)+'px');
+   if(i%3===0)s.style.background='#fff3d6';
+   document.body.appendChild(s);
+   (function(elm){setTimeout(function(){elm.remove();},400);})(s);
+  }
+ });
+})();
+</script>
+</body></html>
