@@ -55,7 +55,7 @@ form,.fields{display:flex;gap:6px}
 .fields{flex-wrap:wrap}
 input{border-radius:8px;min-width:0;flex:1;background:#faf7f0;color:#222;padding:12px;font-size:16px;cursor:text}
 .fields input{flex-basis:200px}
-form button,.fields button,.buy{background:var(--gold);border-radius:8px;color:#1c1913;font-weight:800;padding:12px 16px}
+form button,.fields button{background:var(--gold);border-radius:8px;color:#1c1913;font-weight:800;padding:12px 16px}
 .bar{display:flex;align-items:center;margin:18px 0 4px;gap:10px}
 h2{font-size:18px;margin:0 auto 0 0}
 #matches,.fine,footer,.price2 small,.offer a{color:var(--muted);font-size:12px}
@@ -79,10 +79,10 @@ h2{font-size:18px;margin:0 auto 0 0}
 .offer{border:1px dashed #9c8150;border-radius:7px;margin:6px 0;padding:8px;color:var(--gold);font-size:12px}
 .offer button{min-height:42px;display:block;max-width:100%;font-size:13px;text-decoration:underline}
 .offer a{display:block}
-.buy{display:block;text-align:center;text-decoration:none;margin-top:auto;padding:11px 5px}
+
 footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0}
 [hidden]{display:none!important}
-</style><style>button.buy{border:0;cursor:pointer;font:inherit}#order label{font-size:13px;color:var(--muted)}#order input,#order textarea{margin-top:4px}.buyNow{display:block;width:100%;text-align:center;background:var(--gold);border:0;border-radius:8px;color:#1c1913;font-weight:800;padding:11px 5px;margin-top:auto;cursor:pointer;font:inherit}.buy.reqBtn{background:none;border:1px solid var(--line);color:var(--gold);margin-top:6px}.sizeSel{display:block;width:100%;margin-top:8px;border-radius:8px;background:#faf7f0;color:#222;padding:10px;font-size:15px;border:0;cursor:pointer}.joinBtn{display:inline-block;background:var(--gold);color:#1c1913;font-weight:800;border-radius:8px;padding:12px 18px;text-decoration:none;margin:0 8px 8px 0}.joinBtn.joinAlt{background:none;border:1px solid var(--gold);color:var(--gold)}.tierPick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.tierOpt{flex:1 1 200px;text-align:left;background:none;border:1px solid var(--line);color:inherit;border-radius:8px;padding:10px 12px;cursor:pointer;font:inherit}.tierOpt strong{display:block;color:var(--gold);font-size:16px}.tierOpt span{font-size:12px;color:var(--muted)}.tierOpt.sel{border:2px solid var(--gold);background:rgba(212,175,55,.14)}.doorsOff{opacity:.45}@keyframes ggshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}.gg-shake{animation:ggshake .45s ease}.addCart{display:block;width:100%;text-align:center;background:none;border:1px solid var(--gold);border-radius:8px;color:var(--gold);font-weight:800;padding:11px 5px;margin-top:6px;cursor:pointer;font:inherit}#cartBtn{margin-left:auto;background:var(--gold);color:#1c1913;border-radius:8px;font-weight:800;padding:10px 14px;cursor:pointer;border:0}#cartDrawer{position:fixed;inset:0;z-index:60;display:none}#cartDrawer.open{display:block}#cartShade{position:absolute;inset:0;background:rgba(0,0,0,.55)}#cartPanel{position:absolute;top:0;right:0;bottom:0;width:min(430px,94vw);background:#1d2023;border-left:1px solid var(--line);padding:20px;overflow:auto}.cartLine{border-bottom:1px solid var(--line);padding:10px 0}.cartLine .nm{font-weight:700}.qtyBtn{border:1px solid var(--line);border-radius:6px;color:var(--gold);width:30px;height:30px;font-weight:800;cursor:pointer;background:none}#cartCheckout{display:block;width:100%;background:var(--gold);color:#1c1913;font-weight:800;border:0;border-radius:8px;padding:13px;margin-top:14px;cursor:pointer;font:inherit}#cartOrderPanel{margin-top:14px;border:1px dashed var(--gold);border-radius:10px;padding:14px;background:#26292d}#cartOrderPanel h3{color:var(--gold);margin:0 0 10px;font-size:16px}#cartOrderPanel .mailBtn{display:block;text-align:center;background:var(--gold);color:#1c1913;font-weight:800;border-radius:8px;padding:12px;text-decoration:none}#cartOrderPanel .copyBtn{display:block;width:100%;margin-top:8px;background:none;border:1px solid var(--gold);color:var(--gold);font-weight:800;border-radius:8px;padding:11px;cursor:pointer;font:inherit}#cartOrderPanel pre{white-space:pre-wrap;word-break:break-word;background:#14161a;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;max-height:180px;overflow:auto;margin:10px 0 0;color:inherit}</style><style>
+</style><style>#order label{font-size:13px;color:var(--muted)}#order input,#order textarea{margin-top:4px}.buyNow{display:block;width:100%;text-align:center;background:var(--gold);border:0;border-radius:8px;color:#1c1913;font-weight:800;padding:11px 5px;margin-top:auto;cursor:pointer;font:inherit}.sizeSel{display:block;width:100%;margin-top:8px;border-radius:8px;background:#faf7f0;color:#222;padding:10px;font-size:15px;border:0;cursor:pointer}.joinBtn{display:inline-block;background:var(--gold);color:#1c1913;font-weight:800;border-radius:8px;padding:12px 18px;text-decoration:none;margin:0 8px 8px 0}.joinBtn.joinAlt{background:none;border:1px solid var(--gold);color:var(--gold)}.tierPick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.tierOpt{flex:1 1 200px;text-align:left;background:none;border:1px solid var(--line);color:inherit;border-radius:8px;padding:10px 12px;cursor:pointer;font:inherit}.tierOpt strong{display:block;color:var(--gold);font-size:16px}.tierOpt span{font-size:12px;color:var(--muted)}.tierOpt.sel{border:2px solid var(--gold);background:rgba(212,175,55,.14)}.doorsOff{opacity:.45}@keyframes ggshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}.gg-shake{animation:ggshake .45s ease}.addCart{display:block;width:100%;text-align:center;background:none;border:1px solid var(--gold);border-radius:8px;color:var(--gold);font-weight:800;padding:11px 5px;margin-top:6px;cursor:pointer;font:inherit}#cartBtn{margin-left:auto;background:var(--gold);color:#1c1913;border-radius:8px;font-weight:800;padding:10px 14px;cursor:pointer;border:0}#cartDrawer{position:fixed;inset:0;z-index:60;display:none}#cartDrawer.open{display:block}#cartShade{position:absolute;inset:0;background:rgba(0,0,0,.55)}#cartPanel{position:absolute;top:0;right:0;bottom:0;width:min(430px,94vw);background:#1d2023;border-left:1px solid var(--line);padding:20px;overflow:auto}.cartLine{border-bottom:1px solid var(--line);padding:10px 0}.cartLine .nm{font-weight:700}.qtyBtn{border:1px solid var(--line);border-radius:6px;color:var(--gold);width:30px;height:30px;font-weight:800;cursor:pointer;background:none}#cartCheckout{display:block;width:100%;background:var(--gold);color:#1c1913;font-weight:800;border:0;border-radius:8px;padding:13px;margin-top:14px;cursor:pointer;font:inherit}#cartOrderPanel{margin-top:14px;border:1px dashed var(--gold);border-radius:10px;padding:14px;background:#26292d}#cartOrderPanel h3{color:var(--gold);margin:0 0 10px;font-size:16px}#cartOrderPanel .mailBtn{display:block;text-align:center;background:var(--gold);color:#1c1913;font-weight:800;border-radius:8px;padding:12px;text-decoration:none}#cartOrderPanel .copyBtn{display:block;width:100%;margin-top:8px;background:none;border:1px solid var(--gold);color:var(--gold);font-weight:800;border-radius:8px;padding:11px;cursor:pointer;font:inherit}#cartOrderPanel pre{white-space:pre-wrap;word-break:break-word;background:#14161a;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;max-height:180px;overflow:auto;margin:10px 0 0;color:inherit}</style><style>
 /* ===== publish16 theme + feel pass (staging) — skin/motion only ===== */
 /* REVISION 2 (Dec 26, Caleb's preview walk): minimal + premium depth.
    Diamond-plate texture removed entirely; the price plaque shrank to a
@@ -105,7 +105,7 @@ button:active,a:active,summary:active{transform:scale(.96);filter:brightness(1.1
 /* Depth system: soft layered shadows + a faint top highlight edge on
    every bubble (cards, chips, bars, panels, buttons). Restrained. */
 .row{background:linear-gradient(180deg,#22252a,#1c1f23);border-color:#3a3d42;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 2px rgba(0,0,0,.35),0 14px 30px -16px rgba(0,0,0,.6)}
-.buy,.buyNow,#cartCheckout,#cartBtn,form button,.fields button{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.35)}
+.buyNow,#cartCheckout,#cartBtn,form button,.fields button{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.35)}
 .infoBtn,.addCart,.qtyBtn,.tierOpt{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 3px rgba(0,0,0,.3)}
 #cartPanel{background:linear-gradient(180deg,#212429,#1d2023);box-shadow:-18px 0 44px rgba(0,0,0,.5)}
 #cartOrderPanel{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 20px -10px rgba(0,0,0,.5)}
@@ -139,8 +139,8 @@ button:active,a:active,summary:active{transform:scale(.96);filter:brightness(1.1
 .fine{color:#cdc7b4;opacity:.85}
 /* "Why this one": quiet job ticket — dashed perforation edge, real depth */
 .fineprint{background:linear-gradient(180deg,#22252a,#1e2126);border:1px solid #3c4046;border-top:2px dashed #5f646c;border-radius:8px;padding:11px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 6px 16px -8px rgba(0,0,0,.5)}
-/* Bucket chips, stuck under the header */
-#chipBar{position:sticky;top:0;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:9px 2px;background:rgba(16,18,20,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
+/* Bucket chips (REVISION 8: no longer sticky — only the header pins now; chips scroll away with the page) */
+#chipBar{display:flex;gap:8px;overflow-x:auto;padding:9px 2px;background:rgba(16,18,20,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
 #chipBar::-webkit-scrollbar{display:none}
 #chipBar[hidden]{display:none}
 .chip{flex:none;border:1px solid var(--line);background:linear-gradient(180deg,#23262b,#1d2024);color:#e9e4d4;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer;font:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 6px rgba(0,0,0,.35)}
@@ -228,12 +228,45 @@ form button,.fields button{padding:10px 14px}
 .fineprint{margin:6px 0 8px;padding:9px 10px}
 .offer{margin:5px 0;padding:7px}
 .infoBtn{margin:1px 0 3px}
-.buy{padding:10px 5px}
+
 .buyNow{padding:10px 5px}
-.buy.reqBtn{margin-top:5px}
+
 .addCart{padding:10px 5px;margin-top:5px}
 .sizeSel{margin-top:6px;padding:9px}
 .tierPick{gap:7px;margin:8px 0 3px}
+/* ===== REVISION 8 (Dec 26, Caleb): sticky header, slim search,
+   separate size field, per-item request button gone =====
+   "GRITGRADE shouldn't disappear as I scroll up." The header (emblem +
+   GRITGRADE + the gold Flatbed button) now pins to the top of the
+   screen and the board scrolls under it. It runs full-bleed inside
+   the page wrap: negative side margins cancel the wrap's padding and
+   matching side padding restores the content line, over the chip
+   bar's old near-solid ground so nothing shows through. Once stuck
+   (.gg-stuck, toggled by the theme script's scroll listener) it slims
+   to one row: the tagline tucks away (max-height/opacity), the emblem
+   shrinks 52px -> 40px, padding tightens, and a bottom border + soft
+   shadow switch on. Stuck height is 6 + 40 + 6 + 1 = ~53px, so bucket
+   sections and the catalog carry scroll-margin-top:60px and the
+   scroll-spy line (rootMargin -60px in the theme script) clears it.
+   The chip bar is NOT sticky anymore \u2014 only the header pins; chips
+   and search scroll away. Search slims ~23% (row ~43px -> ~33px) from
+   padding alone; the input text stays 16px (no phone auto-zoom,
+   placeholder fully legible). The size select leaves the white slab
+   behind: a dark steel field with a clear border that matches the
+   card, so it reads as its own deliberate control between the photo
+   bench and the buttons \u2014 options and behavior untouched. */
+header{position:sticky;top:0;z-index:50;margin:0 calc(-1*clamp(10px,3vw,28px));padding:11px clamp(10px,3vw,28px);background:rgba(16,18,20,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:padding .18s ease}
+header p{max-height:44px;overflow:hidden;transition:max-height .18s ease,opacity .15s ease,margin-top .18s ease}
+.logo-wrap{transition:width .18s ease}
+header.gg-stuck{padding-top:6px;padding-bottom:6px;border-bottom-color:var(--line);box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+header.gg-stuck .logo-wrap{width:40px}
+header.gg-stuck p{max-height:0;opacity:0;margin-top:0}
+@media (prefers-reduced-motion: reduce){header,header p,.logo-wrap{transition:none}}
+.bucketHead{scroll-margin-top:60px}
+#catalog{scroll-margin-top:60px}
+form[role="search"] input{padding:5px 12px}
+form[role="search"] button{padding:5px 14px}
+.sizeSel{background:linear-gradient(180deg,#2e3238,#23262b);color:#f2eee1;border:1px solid #4b5058;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 3px rgba(0,0,0,.3);font-weight:700}
 </style></head>
 <body><div class="wrap">
 <nav aria-label="Shop categories">
@@ -260,7 +293,7 @@ form button,.fields button{padding:10px 14px}
 <p class="fine">Board prices are full prices — shipping and tax included, nothing added at checkout. We make money only from the membership fee, never from what you buy.</p>
 <div id="buckets"></div>
 <p id="empty" hidden>No matches. <button data-group="All">Show all products</button></p>
-<div id="researchPanel" hidden style="margin-top:14px;background:#1d2023;border:1px solid var(--line);border-radius:12px;padding:20px 22px"><p style="margin:0 0 14px">Request it and GRITGRADE will research it like a list item — best landed price, checked the same way as everything on this board.</p><a id="researchBtn" class="buyNow" href="#" style="text-decoration:none">Request this item</a></div>
+
 </main><section id="order" style="margin-top:48px;background:#1d2023;border:1px solid var(--line);border-radius:12px;padding:24px 22px"><h2 style="color:var(--gold);margin-top:0">Order through GRITGRADE</h2><p>Members: fill your shop's details in once — they're saved on this device and ride along with every request, so you never retype them. Not a member yet? Send a request anyway — your first list is worked free.</p><div class="fields"><label style="display:block;flex:1 1 200px">Shop name<input id="ordShop" type="text" autocomplete="organization" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 200px">Your name<input id="ordName" type="text" autocomplete="name" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 200px">Email<input id="ordEmail" type="email" autocomplete="email" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 200px">Phone (optional)<input id="ordPhone" type="tel" autocomplete="tel" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 100%">Ship-to street address<input id="ordStreet" type="text" autocomplete="street-address" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 160px">City<input id="ordCity" type="text" autocomplete="address-level2" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 90px">State<input id="ordState" type="text" autocomplete="address-level1" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 110px">ZIP<input id="ordZip" type="text" autocomplete="postal-code" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 100%">Item requested<textarea id="ordItem" rows="3" style="display:block;width:100%;box-sizing:border-box;border-radius:8px;background:#faf7f0;color:#222;padding:12px;font-size:16px;font-family:inherit"></textarea></label><label style="display:block;flex:1 1 110px">Quantity<input id="ordQty" type="text" inputmode="numeric" style="display:block;width:100%;box-sizing:border-box"></label><label style="display:block;flex:1 1 200px">Notes (optional)<input id="ordNotes" type="text" style="display:block;width:100%;box-sizing:border-box"></label></div><button id="ordSend" type="button" style="background:var(--gold);border:0;border-radius:8px;color:#1c1913;font-weight:800;padding:12px 16px;cursor:pointer;margin-top:14px">Send request</button><p style="color:var(--muted);font-size:12px;margin-bottom:0">Your email app will open with the request filled in — just press send. Nothing is ordered until GRITGRADE confirms the final landed price with you.</p></section> <section class="membership" style="margin-top:48px;background:#1d2023;border:1px solid var(--line);border-radius:12px;padding:24px 22px">   <h2 style="color:var(--gold);margin-top:0">GRITGRADE Membership — a purchasing department for lean shops</h2>   <p>GRITGRADE is a purchasing department for lean welding shops. Members send their list — consumables, PPE, equipment — and GRITGRADE finds the best landed buy: the whole cost, price plus shipping, judged criteria first. The pick on this board is the pick a member gets.</p>   <p><strong>Membership is $50/year, flat.</strong> Send lists as often as you need during the year. That is the whole fee.</p><p style="margin:18px 0 4px"><a id="joinStandard" class="joinBtn" href="#">Join GRITGRADE — $50/year</a><a id="joinFounding" class="joinBtn joinAlt" href="#">Founding member — $25 first year</a></p><p style="color:var(--muted);font-size:12px;margin:4px 0 0">Joining starts with your list — or skip it and go straight to payment. The founding rate covers the first 10 shops; after that, membership is $50/year. Prefer to talk it through first? Email still works — send your list to <a href="mailto:gritgrade.co@gmail.com">gritgrade.co@gmail.com</a> and it gets worked the same way.</p><div id="joinListStep" style="display:none;margin:18px 0 4px;background:#26292d;border:1px dashed var(--gold);border-radius:10px;padding:18px">
 <h3 style="margin-top:0;color:var(--gold)">First — what are you paying now in your shop?</h3>
 <p id="gateItem" style="display:none;color:var(--gold);font-weight:700"></p>
@@ -529,22 +562,13 @@ function render(){
  byId('title').textContent=group==='All'?(words[0]?'Search results':'All products'):group;
  byId('matches').textContent=visible.length+(visible.length===1?' item':' items');
  byId('empty').hidden=visible.length>0;
- var rp=byId('researchPanel');
- if(rp){
-  rp.hidden=visible.length>0;
-  if(visible.length===0){
-   var term=input.value.trim()||group;
-   var rbody='Search term: '+term+'\n\nI searched the board for this and it isn\'t there yet. Please research it like a list item.\n\nSize / spec: \nQuantity: \nWhat I pay now: ';
-   byId('researchBtn').href='mailto:gritgrade.co@gmail.com?subject='+encodeURIComponent('Research request \u2014 '+term)+'&body='+encodeURIComponent(rbody);
-  }
- }
  document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)));
  visible.forEach(({cat,r,i})=>{
    if(cat!==prevCat){prevCat=cat;const head=el('div','bucketHead');head.id='ggb-'+cat.toLowerCase().replace(/[^a-z0-9]+/g,'-');head.dataset.cat=cat;head.append(el('span','rackLabel',cat),el('div','bead'));host.append(head);}
    const q=r.quote,cost=orderCost(q),amount=cost?Math.round(cost.perUnit)/100:r.price;
-   const tile=el('article','row'),photo=el('div','photo'),row=el('div','body'),buy=el('button','buy','Request this item');buy.type='button';buy.onclick=()=>{if(window.ggRequest)window.ggRequest(r.name+' ('+r.tier+') — $'+amount.toFixed(2)+' '+r.unit)};
+   const tile=el('article','row'),photo=el('div','photo'),row=el('div','body');
 
-   const buyNow=el('button','buyNow','Buy \u2014 $'+amount.toFixed(2));buyNow.type='button';buy.classList.add('reqBtn');
+   const buyNow=el('button','buyNow','Buy \u2014 $'+amount.toFixed(2));buyNow.type='button';
    const sizeOpts=(window.ITEM_SIZES||{})[r.id]||null;let sizeSel=null;
    if(sizeOpts){sizeSel=el('select','sizeSel');sizeSel.setAttribute('aria-label','Size');sizeOpts.forEach(function(s){const o=document.createElement('option');o.value=s;o.textContent='Size: '+s;sizeSel.appendChild(o);});}
    buyNow.onclick=()=>{
@@ -552,7 +576,6 @@ function render(){
      const size=sizeSel?sizeSel.value:'';
      if(link&&/^https:\/\//.test(link)&&window.ggIsMember&&window.ggIsMember()){window.location.href=link;return;}
      if(link&&/^https:\/\//.test(link)&&window.ggJoinGate){window.ggJoinGate(r.name+' ('+r.tier+') \u2014 $'+amount.toFixed(2)+' '+r.unit+(size?' \u2014 Size: '+size:''));}
-     else if(window.ggRequest){window.ggRequest(r.name+' ('+r.tier+') \u2014 $'+amount.toFixed(2)+' '+r.unit+(size?' \u2014 Size: '+size:''));}
    };
    const img=new Image(48,48);img.loading='lazy';img.decoding='async';img.alt=r.name;
    img.onerror=()=>photo.replaceChildren(el('span','',cat));photo.append(img);img.src=r.img;
@@ -589,7 +612,7 @@ function render(){
    }
    if(buys[r.id]?.n)row.append(el('small','',buys[r.id].n+' purchases'));
    const addBtn=el('button','addCart','Add to cart');addBtn.type='button';addBtn.onclick=()=>{if(window.ggAddToCart)window.ggAddToCart(r.id,sizeSel?sizeSel.value:'');};
-   if(sizeSel)row.append(infoBtn,why,sizeSel,buyNow,addBtn,buy);else row.append(infoBtn,why,buyNow,addBtn,buy);tile.append(photo,row);host.append(tile);
+   if(sizeSel)row.append(infoBtn,why,sizeSel,buyNow,addBtn);else row.append(infoBtn,why,buyNow,addBtn);tile.append(photo,row);host.append(tile);
  });
 }
 byId('menu').onclick=()=>{const m=byId('more');m.hidden=!m.hidden;byId('menu').setAttribute('aria-expanded',String(!m.hidden))};
@@ -638,11 +661,6 @@ render();
  var SAVE=['ordShop','ordName','ordEmail','ordPhone','ordStreet','ordCity','ordState','ordZip'],KEY='ggOrderProfile';
  function v(id){var e=document.getElementById(id);return e?e.value.trim():''}
  try{var saved=JSON.parse(localStorage.getItem(KEY)||'{}');SAVE.forEach(function(id){var e=document.getElementById(id);if(e&&saved[id])e.value=saved[id]})}catch(err){}
- window.ggRequest=function(text){
-  var item=document.getElementById('ordItem');if(item)item.value=text;
-  var qty=document.getElementById('ordQty');if(qty&&!qty.value)qty.value='1';
-  var sec=document.getElementById('order');if(sec)sec.scrollIntoView({behavior:'smooth'});
- };
  var btn=document.getElementById('ordSend');
  if(btn)btn.addEventListener('click',function(){
   var profile={};SAVE.forEach(function(id){profile[id]=v(id)});
@@ -776,6 +794,20 @@ render();
  if((sMo===11&&sDay>=27)||(sMo===0&&sDay<=2))season='newyear';
  if(sMo===11&&sDay<=26)season='xmas';
  if(season)document.body.classList.add('gg-season-'+season);
+ /* --- sticky header (REVISION 8): GRITGRADE stays pinned ---
+    The header is position:sticky (CSS in the REVISION 8 style block);
+    this listener toggles .gg-stuck once the header reaches the top of
+    the screen, and the CSS slims it to one row (tagline tucks away,
+    emblem shrinks). The toggle compares scrollY with the header's own
+    in-flow offsetTop, which does not move when the class toggles, so
+    there is no flicker at the boundary. rAF-throttled, passive. */
+ var hdr=document.querySelector('header');
+ if(hdr){
+  var hdrTick=false;
+  var syncHdr=function(){hdrTick=false;hdr.classList.toggle('gg-stuck',window.scrollY>=hdr.offsetTop);};
+  window.addEventListener('scroll',function(){if(!hdrTick){hdrTick=true;requestAnimationFrame(syncHdr);}},{passive:true});
+  syncHdr();
+ }
  /* --- bucket chips --- */
  var chipBar=document.getElementById('chipBar'),host=document.getElementById('buckets'),io=null,sig='';
  function setActive(cat){
@@ -798,7 +830,7 @@ render();
   if(!cats.length){chipBar.hidden=true;return;}
   chipBar.hidden=false;
   if('IntersectionObserver' in window){
-   io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setActive(en.target.dataset.cat);});},{rootMargin:'-72px 0px -62% 0px',threshold:0});
+   io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setActive(en.target.dataset.cat);});},{rootMargin:'-60px 0px -62% 0px',threshold:0});
   }
   Array.prototype.forEach.call(heads,function(h){
    var b=document.createElement('button');
