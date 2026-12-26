@@ -85,35 +85,67 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0}
 [hidden]{display:none!important}
 </style><style>button.buy{border:0;cursor:pointer;font:inherit}#order label{font-size:13px;color:var(--muted)}#order input,#order textarea{margin-top:4px}.buyNow{display:block;width:100%;text-align:center;background:var(--gold);border:0;border-radius:8px;color:#1c1913;font-weight:800;padding:11px 5px;margin-top:auto;cursor:pointer;font:inherit}.buy.reqBtn{background:none;border:1px solid var(--line);color:var(--gold);margin-top:6px}.sizeSel{display:block;width:100%;margin-top:8px;border-radius:8px;background:#faf7f0;color:#222;padding:10px;font-size:15px;border:0;cursor:pointer}.joinBtn{display:inline-block;background:var(--gold);color:#1c1913;font-weight:800;border-radius:8px;padding:12px 18px;text-decoration:none;margin:0 8px 8px 0}.joinBtn.joinAlt{background:none;border:1px solid var(--gold);color:var(--gold)}.tierPick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.tierOpt{flex:1 1 200px;text-align:left;background:none;border:1px solid var(--line);color:inherit;border-radius:8px;padding:10px 12px;cursor:pointer;font:inherit}.tierOpt strong{display:block;color:var(--gold);font-size:16px}.tierOpt span{font-size:12px;color:var(--muted)}.tierOpt.sel{border:2px solid var(--gold);background:rgba(212,175,55,.14)}.doorsOff{opacity:.45}@keyframes ggshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}.gg-shake{animation:ggshake .45s ease}.addCart{display:block;width:100%;text-align:center;background:none;border:1px solid var(--gold);border-radius:8px;color:var(--gold);font-weight:800;padding:11px 5px;margin-top:6px;cursor:pointer;font:inherit}#cartBtn{margin-left:auto;background:var(--gold);color:#1c1913;border-radius:8px;font-weight:800;padding:10px 14px;cursor:pointer;border:0}#cartDrawer{position:fixed;inset:0;z-index:60;display:none}#cartDrawer.open{display:block}#cartShade{position:absolute;inset:0;background:rgba(0,0,0,.55)}#cartPanel{position:absolute;top:0;right:0;bottom:0;width:min(430px,94vw);background:#1d2023;border-left:1px solid var(--line);padding:20px;overflow:auto}.cartLine{border-bottom:1px solid var(--line);padding:10px 0}.cartLine .nm{font-weight:700}.qtyBtn{border:1px solid var(--line);border-radius:6px;color:var(--gold);width:30px;height:30px;font-weight:800;cursor:pointer;background:none}#cartCheckout{display:block;width:100%;background:var(--gold);color:#1c1913;font-weight:800;border:0;border-radius:8px;padding:13px;margin-top:14px;cursor:pointer;font:inherit}#cartOrderPanel{margin-top:14px;border:1px dashed var(--gold);border-radius:10px;padding:14px;background:#26292d}#cartOrderPanel h3{color:var(--gold);margin:0 0 10px;font-size:16px}#cartOrderPanel .mailBtn{display:block;text-align:center;background:var(--gold);color:#1c1913;font-weight:800;border-radius:8px;padding:12px;text-decoration:none}#cartOrderPanel .copyBtn{display:block;width:100%;margin-top:8px;background:none;border:1px solid var(--gold);color:var(--gold);font-weight:800;border-radius:8px;padding:11px;cursor:pointer;font:inherit}#cartOrderPanel pre{white-space:pre-wrap;word-break:break-word;background:#14161a;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;max-height:180px;overflow:auto;margin:10px 0 0;color:inherit}</style><style>
 /* ===== publish16 theme + feel pass (staging) — skin/motion only ===== */
-/* Dark shop steel: subtle diamond-plate via CSS gradients only */
-body{background-color:#101214;background-image:linear-gradient(45deg,rgba(255,255,255,.028) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.028) 75%),linear-gradient(-45deg,rgba(255,255,255,.028) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.028) 75%);background-size:24px 24px;background-position:0 0,12px 12px}
+/* REVISION 2 (Dec 26, Caleb's preview walk): minimal + premium depth.
+   Diamond-plate texture removed entirely; the price plaque shrank to a
+   small refined steel tag sitting in the card's natural flow; every
+   surface ("bubble") carries soft layered depth with ONE light
+   direction (from above); the few materials that remain — the small
+   steel tag, the bin bar, the rack label — use fine multi-stop
+   gradients + micro-brushing so they read as real metal, and anything
+   that could not reach that bar went clean and flat instead.
+   Products rest on a soft contact shadow and lift gently when pressed,
+   so they feel almost touchable. Skin/motion only — no data changes. */
+/* Clean dark ground: one faint fall of light from the top, no texture */
+body{background-color:#101214;background-image:radial-gradient(1100px 480px at 50% -60px,rgba(255,255,255,.05),transparent 62%)}
 /* Tap feedback: nothing tappable feels dead */
 button,a,summary,.row{transition:transform .09s ease,filter .09s ease}
 button:active,a:active,summary:active{transform:scale(.96);filter:brightness(1.18)}
 .row:active{transform:scale(.995)}
 #cartBtn{display:inline-flex;align-items:center;gap:7px}
-/* Price as a stamped steel tag (punched hole, mono numerals) — text unchanged */
-.price2{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;background:linear-gradient(160deg,#3a3e44,#26292e 55%,#31353b);border:1px solid #565b63;border-radius:6px;padding:5px 12px 5px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(0,0,0,.5);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em}
-.price2::before{content:"";width:9px;height:9px;border-radius:50%;background:#14161a;box-shadow:inset 0 0 0 2px #7d838c,0 0 0 1px rgba(0,0,0,.6);flex:none}
-.price2 small{font-family:system-ui,sans-serif}
-/* Bucket headers as rack labels + weld-bead divider */
-.bucketHead{grid-column:1/-1;margin-top:12px;scroll-margin-top:64px}
+/* Depth system: soft layered shadows + a faint top highlight edge on
+   every bubble (cards, chips, bars, panels, buttons). Restrained. */
+.row{background:linear-gradient(180deg,#22252a,#1c1f23);border-color:#3a3d42;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 2px rgba(0,0,0,.35),0 14px 30px -16px rgba(0,0,0,.6)}
+.buy,.buyNow,#cartCheckout,#cartBtn,form button,.fields button{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.35)}
+.infoBtn,.addCart,.qtyBtn,.tierOpt{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 3px rgba(0,0,0,.3)}
+#cartPanel{background:linear-gradient(180deg,#212429,#1d2023);box-shadow:-18px 0 44px rgba(0,0,0,.5)}
+#cartOrderPanel{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 20px -10px rgba(0,0,0,.5)}
+.offer{box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+/* Breathing room */
+#buckets{gap:14px}
+@media(min-width:650px){#buckets{gap:18px}}
+.body{padding:clamp(12px,2vw,16px)}
+/* Touchable products: the photo bench gets a soft, realistic contact
+   shadow under the product; pressing the card lifts the product a touch
+   toward you while its shadow softens and spreads, then it settles. */
+.photo{background:linear-gradient(180deg,#fff,#f5f2ec)}
+.photo::after{content:"";position:absolute;left:50%;bottom:8%;width:64%;height:13%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(24,19,10,.30),rgba(24,19,10,.12) 55%,transparent 72%);border-radius:50%;filter:blur(3px);z-index:0;transition:transform .28s ease,opacity .28s ease,filter .28s ease}
+.photo img{z-index:1;transition:transform .28s ease}
+.photo span{z-index:1}
+.row:active .photo img{transform:scale(1.045)}
+.row:active .photo::after{transform:translateX(-50%) scale(1.14,1.35);opacity:.75;filter:blur(6px)}
+/* Price: small refined stamped-steel tag, back in the card's flow.
+   Multi-stop brushed steel, light from above, engraved numerals, one
+   tiny punched hole. Price text/values untouched. */
+.price2{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.02) 46%,rgba(0,0,0,.10)),repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 2px),linear-gradient(168deg,#565b63,#43474e 34%,#33373d 58%,#41454c);border:1px solid #5c6169;border-radius:5px;padding:3px 10px 3px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.45),0 4px 10px -4px rgba(0,0,0,.5);font-size:17px;color:#f2eee1;text-shadow:0 -1px 1px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.10)}
+.price2::before{content:"";width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6a7078,#101216 68%);box-shadow:inset 0 1px 1px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14);flex:none}
+.price2 small{color:#d4d7db;text-shadow:none}
+/* Bucket headers: quiet rack labels (rivets gone) + a finer bead line */
+.bucketHead{grid-column:1/-1;margin-top:22px;scroll-margin-top:64px}
 #buckets .bucketHead:first-child{margin-top:0}
-.rackLabel{display:inline-flex;align-items:center;gap:11px;background:linear-gradient(180deg,#33373d,#22252a);border:1px solid #4a4f57;border-radius:5px;padding:7px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:14px;color:#e9e4d4;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.rackLabel::before,.rackLabel::after{content:"";width:6px;height:6px;border-radius:50%;background:#14161a;box-shadow:inset 0 0 0 1.5px #787e87;flex:none}
-.bead{height:7px;margin-top:9px;background-image:radial-gradient(circle at 4px 50%,#9aa0a8 2.1px,rgba(154,160,168,.35) 2.8px,transparent 3.4px);background-size:13px 7px;background-repeat:repeat-x;opacity:.55}
-/* Soapstone chalk note */
-.fine{color:#ddd6c4;opacity:.88;transform:rotate(-.3deg);transform-origin:left center;text-shadow:0 0 1px rgba(255,255,255,.25)}
-/* "Why this one" as a clipped job ticket with dashed perforation edge */
-.fineprint{background:#202329;border:1px solid #43464c;border-top:2px dashed #71767e;border-radius:5px;padding:11px 12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+.rackLabel{display:inline-flex;align-items:center;background:linear-gradient(180deg,#2f3339,#23262b);border:1px solid #454a51;border-radius:6px;padding:6px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:#e6e1d1;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 5px rgba(0,0,0,.35)}
+.bead{height:5px;margin-top:8px;background-image:radial-gradient(circle at 3px 50%,rgba(168,174,182,.5) 1.3px,rgba(168,174,182,.12) 2px,transparent 2.6px);background-size:11px 5px;background-repeat:repeat-x;opacity:.34}
+/* Board note: plain soft chalk white, no tilt, no glow */
+.fine{color:#cdc7b4;opacity:.85}
+/* "Why this one": quiet job ticket — dashed perforation edge, real depth */
+.fineprint{background:linear-gradient(180deg,#22252a,#1e2126);border:1px solid #3c4046;border-top:2px dashed #5f646c;border-radius:8px;padding:11px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 6px 16px -8px rgba(0,0,0,.5)}
 /* Bucket chips, stuck under the header */
-#chipBar{position:sticky;top:0;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:9px 2px;background:#101214;border-bottom:1px solid var(--line);scrollbar-width:none}
+#chipBar{position:sticky;top:0;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:9px 2px;background:rgba(16,18,20,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
 #chipBar::-webkit-scrollbar{display:none}
 #chipBar[hidden]{display:none}
-.chip{flex:none;border:1px solid var(--line);background:#1d2023;color:#e9e4d4;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer;font:inherit}
-.chip.on{border-color:var(--gold);color:var(--gold);background:#26241c}
-/* Sticky bin bar (the cart, as a steel parts bin rail) */
-#binBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:55;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#2c3036,#1e2126);border:1px solid #565b63;border-top:3px solid #6d7278;border-radius:10px;padding:11px 14px;color:#f5eedd;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.55);cursor:pointer;transform:translateY(160%);transition:transform .25s ease;pointer-events:none}
+.chip{flex:none;border:1px solid var(--line);background:linear-gradient(180deg,#23262b,#1d2024);color:#e9e4d4;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer;font:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 6px rgba(0,0,0,.35)}
+.chip.on{border-color:var(--gold);color:var(--gold);background:linear-gradient(180deg,#2b2820,#23211a)}
+/* Sticky bin bar: brushed-steel rail, layered depth, light from above */
+#binBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:55;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,0) 42%,rgba(0,0,0,.14)),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 2px),linear-gradient(180deg,#33373d,#24272c 55%,#1e2126);border:1px solid #565b63;border-radius:12px;padding:11px 14px;color:#f5eedd;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 2px 6px rgba(0,0,0,.4),0 18px 36px -10px rgba(0,0,0,.6);cursor:pointer;transform:translateY(160%);transition:transform .25s ease;pointer-events:none}
 #binBar.show{transform:translateY(0);pointer-events:auto}
 #binBar .binGo{color:var(--gold);font-size:12.5px}
 #binBar .binTotal{margin-left:auto;font-variant-numeric:tabular-nums}
@@ -124,8 +156,8 @@ body.hasBin{padding-bottom:66px}
 .gg-spark{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:90;background:#ffd98a;box-shadow:0 0 6px 2px rgba(255,190,80,.8);animation:ggSparkFly .34s ease-out forwards}
 @keyframes ggSparkFly{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
 .gg-flash{position:fixed;border-radius:50%;pointer-events:none;z-index:89;background:radial-gradient(circle,rgba(255,240,200,.95),rgba(255,180,60,.35) 55%,transparent 70%);animation:ggFlash .22s ease-out forwards}
-@keyframes ggFlash{from{opacity:.95;transform:scale(.35)}to{opacity:0;transform:scale(1.25)}}
-@media (prefers-reduced-motion: reduce){#binBar{transition:none}.binBump{animation:none}}
+@keyframes ggFlash{from{opacity:.85;transform:scale(.35)}to{opacity:0;transform:scale(1.25)}}
+@media (prefers-reduced-motion: reduce){#binBar{transition:none}.binBump{animation:none}.photo img,.photo::after{transition:none}.row:active .photo img{transform:none}.row:active .photo::after{transform:translateX(-50%);opacity:1;filter:blur(3px)}}
 </style></head>
 <body><div class="wrap">
 <nav aria-label="Shop categories">
