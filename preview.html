@@ -127,9 +127,12 @@ button:active,a:active,summary:active{transform:scale(.96);filter:brightness(1.1
 /* Price: small refined stamped-steel tag, back in the card's flow.
    Multi-stop brushed steel, light from above, engraved numerals, one
    tiny punched hole. Price text/values untouched. */
-.price2{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.02) 46%,rgba(0,0,0,.10)),repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 2px),linear-gradient(168deg,#565b63,#43474e 34%,#33373d 58%,#41454c);border:1px solid #5c6169;border-radius:5px;padding:3px 10px 3px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.45),0 4px 10px -4px rgba(0,0,0,.5);font-size:17px;color:#f2eee1;text-shadow:0 -1px 1px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.10)}
+.price2{display:inline-grid;grid-template-columns:auto 1fr;column-gap:7px;align-items:center;align-self:flex-start;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.02) 46%,rgba(0,0,0,.10)),repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 2px),linear-gradient(168deg,#565b63,#43474e 34%,#33373d 58%,#41454c);border:1px solid #5c6169;border-radius:5px;padding:3px 10px 3px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.45),0 4px 10px -4px rgba(0,0,0,.5);font-size:17px;color:#f2eee1;text-shadow:0 -1px 1px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.10)}
 .price2::before{content:"";width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6a7078,#101216 68%);box-shadow:inset 0 1px 1px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14);flex:none}
 .price2 small{color:#d4d7db;text-shadow:none}
+.price2::before{grid-column:1;grid-row:1}
+.price2 .pAmt{grid-column:2;grid-row:1;white-space:nowrap}
+.price2 small{grid-column:2;grid-row:2;white-space:nowrap;line-height:1.25}
 /* Bucket headers: quiet rack labels (rivets gone) + a finer bead line */
 .bucketHead{grid-column:1/-1;margin-top:22px;scroll-margin-top:64px}
 #buckets .bucketHead:first-child{margin-top:0}
@@ -619,7 +622,7 @@ function render(){
    };
    const img=new Image(48,48);img.loading='lazy';img.decoding='async';img.alt=r.name;
    img.onerror=()=>photo.replaceChildren(el('span','',cat));photo.append(img);img.src=r.img;
-   const price=el('div','price2','$'+amount.toFixed(2));price.append(el('small','',' '+r.unit));
+   const price=el('div','price2');price.append(el('span','pAmt','$'+amount.toFixed(2)));price.append(el('small','',r.unit));
    const why=el('p','fineprint',r.why);why.style.display='none';
    const infoBtn=el('button','infoBtn','Why this one');infoBtn.type='button';infoBtn.onclick=()=>{const open=why.style.display!=='none';why.style.display=open?'none':'';infoBtn.textContent=open?'Why this one':'Hide'};
    row.append(el('div','tier',r.tier),el('h3','name',r.name),price);
