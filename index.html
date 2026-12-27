@@ -870,7 +870,7 @@ render();
   Array.prototype.forEach.call(chipBar.children,function(ch){
    var on=ch.dataset.cat===cat;
    ch.classList.toggle('on',on);
-   if(on&&ch.scrollIntoView)ch.scrollIntoView({block:'nearest',inline:'nearest'});
+   if(on){var cr=ch.getBoundingClientRect(),br=chipBar.getBoundingClientRect();chipBar.scrollLeft+=cr.left-br.left-(chipBar.clientWidth-cr.width)/2;}
   });
  }
  function rebuildChips(){
