@@ -64,7 +64,6 @@ h2{font-size:18px;margin:0 auto 0 0}
 @media(min-width:650px){#buckets{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media(min-width:920px){#buckets{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:350px){#buckets{gap:8px}}
-@media(max-width:559px){.row.solo{grid-column:1/-1}}
 .row{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1d2023;display:flex;flex-direction:column;overflow-wrap:anywhere;min-width:0}
 .photo{display:grid;place-items:center;background:white;position:relative;aspect-ratio:1.22;width:100%;flex:none;overflow:hidden}
 .photo img{position:absolute;width:88%;height:86%;object-fit:contain}
@@ -599,7 +598,6 @@ function render(){
   return words.every(w=>hay.includes(w));
  });
  host.replaceChildren();
- const catCount={};visible.forEach(({cat})=>{catCount[cat]=(catCount[cat]||0)+1});
  let prevCat=null;
  byId('title').textContent=group==='All'?(words[0]?'Search results':'All products'):group;
  byId('matches').textContent=visible.length+(visible.length===1?' item':' items');
@@ -609,7 +607,6 @@ function render(){
    if(cat!==prevCat){prevCat=cat;const head=el('div','bucketHead');head.id='ggb-'+cat.toLowerCase().replace(/[^a-z0-9]+/g,'-');head.dataset.cat=cat;head.append(el('span','rackLabel',cat),el('div','bead'));host.append(head);}
    const q=r.quote,cost=orderCost(q),amount=cost?Math.round(cost.perUnit)/100:r.price;
    const tile=el('article','row'),photo=el('div','photo'),row=el('div','body');
-   if(catCount[cat]===1)tile.classList.add('solo');
 
    const buyNow=el('button','buyNow','Buy \u2014 $'+amount.toFixed(2));buyNow.type='button';
    const sizeOpts=(window.ITEM_SIZES||{})[r.id]||null;let sizeSel=null;
